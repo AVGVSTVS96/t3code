@@ -1,5 +1,5 @@
 diff --git a/apps/web/src/components/ChatView.tsx b/apps/web/src/components/ChatView.tsx
-index ff35e60b21241b53bff891740d53212bf9d043c5..39cc01dda994479862bbb5589a34797be77de4b4 100644
+index 462b97944116099279b300007a81e83f39401b46..8e754caa723814e3c958f159be3accd2a3179a9f 100644
 --- a/apps/web/src/components/ChatView.tsx
 +++ b/apps/web/src/components/ChatView.tsx
 @@ -373,7 +373,7 @@ import { ComposerBannerStack, type ComposerBannerStackItem } from "./chat/Compos
@@ -91,7 +91,7 @@ index ff35e60b21241b53bff891740d53212bf9d043c5..39cc01dda994479862bbb5589a34797b
      anchorNewTurn,
      acknowledgeActiveThreadWoke,
      onSideChat: sideChat.available ? sendSideChatStable : undefined,
-@@ -3977,7 +3983,15 @@ export default function ChatView(props: ChatViewProps) {
+@@ -3975,7 +3981,15 @@ export default function ChatView(props: ChatViewProps) {
                                  }
                                  resumeCompactionTokens={resumeCompactionTokens}
                                  keepFullHistory={keepFullHistory}
@@ -109,7 +109,7 @@ index ff35e60b21241b53bff891740d53212bf9d043c5..39cc01dda994479862bbb5589a34797b
                                  sideChatDisabledReason={sideChatDisabledReason}
                                  onFreshSession={
 diff --git a/apps/web/src/components/chat/ChatComposer.tsx b/apps/web/src/components/chat/ChatComposer.tsx
-index ecfc6908702b6b0ae09795153c261b45c7922d1e..6872199ad20a2c2194834cd57384040b13d779b4 100644
+index 0469f9f16137be559bdc9d343ff41b2a56e621d3..f1d2d7c32e2869d278c33e6d013af83ffc11f77b 100644
 --- a/apps/web/src/components/chat/ChatComposer.tsx
 +++ b/apps/web/src/components/chat/ChatComposer.tsx
 @@ -441,7 +441,8 @@ export interface ChatComposerProps {
@@ -122,7 +122,7 @@ index ecfc6908702b6b0ae09795153c261b45c7922d1e..6872199ad20a2c2194834cd57384040b
    onUsageLimitsCommand?: (() => void) | undefined;
    sideChatAvailable?: boolean;
    sideChatDisabledReason?: string | null;
-@@ -4335,6 +4336,7 @@ export const ChatComposer = memo(function ChatComposer(props: ChatComposerProps)
+@@ -4337,6 +4338,7 @@ export const ChatComposer = memo(function ChatComposer(props: ChatComposerProps)
                      hideCompactToggle={dictationTakesFooter}
                      keepFullHistory={props.keepFullHistory}
                      onToggleKeepFullHistory={props.onToggleKeepFullHistory}
@@ -289,10 +289,10 @@ index 706fde340c583d84ffbf949bcb921841cfc3c44d..3e83e0e6b5566d94d2984a559dd661f0
    autoCompactThreshold?: number | null,
    resolve: MessageResolver = m,
 diff --git a/apps/web/src/components/chat/useComposerSend.ts b/apps/web/src/components/chat/useComposerSend.ts
-index 69da3b6f34087bf4d24516e9a8d537f1b7b7986f..00b3fd9cdf6008dfb85f5332107567191da13adf 100644
+index 06d565a55a6fa7565619f1f4baf10aec4d09da19..ed83288214374013ce48867aaefb60bc1bbaddfe 100644
 --- a/apps/web/src/components/chat/useComposerSend.ts
 +++ b/apps/web/src/components/chat/useComposerSend.ts
-@@ -287,7 +287,7 @@ interface ComposerSendInput {
+@@ -295,7 +295,7 @@ interface ComposerSendInput {
      SetStateAction<Record<string, ReadonlyArray<CodexFeedbackSubmission>>>
    >;
    readonly setThreadError: ReturnType<typeof makeThreadErrorSetter>;
@@ -301,7 +301,7 @@ index 69da3b6f34087bf4d24516e9a8d537f1b7b7986f..00b3fd9cdf6008dfb85f533210756719
    readonly anchorNewTurn: TimelineFollow["anchorNewTurn"];
    readonly acknowledgeActiveThreadWoke: () => void;
    /** Resolves true once the side chat started and got the message. */
-@@ -380,7 +380,7 @@ export function useComposerSend(input: ComposerSendInput) {
+@@ -388,7 +388,7 @@ export function useComposerSend(input: ComposerSendInput) {
      optimisticBlobPreviews,
      setFeedbackSubmissionsByThreadKey,
      setThreadError,
@@ -310,7 +310,7 @@ index 69da3b6f34087bf4d24516e9a8d537f1b7b7986f..00b3fd9cdf6008dfb85f533210756719
      anchorNewTurn,
      acknowledgeActiveThreadWoke,
      onSideChat,
-@@ -1696,7 +1696,7 @@ export function useComposerSend(input: ComposerSendInput) {
+@@ -1704,7 +1704,7 @@ export function useComposerSend(input: ComposerSendInput) {
              checkoutPullRequestUrl,
            );
          }
@@ -320,7 +320,7 @@ index 69da3b6f34087bf4d24516e9a8d537f1b7b7986f..00b3fd9cdf6008dfb85f533210756719
          clearUsageLimitsFor(routeThreadKey);
          if (turnUsesAttachmentUploads) {
 diff --git a/apps/web/src/i18n/translations/de.json b/apps/web/src/i18n/translations/de.json
-index 608fc82cdc07494379caf955cea82d8cfbe96f6a..70ddf2f34ab1ce601e033fc6855c6b38d74d7ecf 100644
+index 9fe1743e0aecacb42673792690f3fb95935a6297..3dda1ec7b303056647b6cf4168cc47ae20f70c1a 100644
 --- a/apps/web/src/i18n/translations/de.json
 +++ b/apps/web/src/i18n/translations/de.json
 @@ -3597,12 +3597,11 @@
@@ -349,7 +349,7 @@ index 608fc82cdc07494379caf955cea82d8cfbe96f6a..70ddf2f34ab1ce601e033fc6855c6b38
    "e4b9b6e99d9b6da1": "Der Kontext wird bei Bedarf automatisch komprimiert.",
    "57e30468577bb989": "Warte auf den Server, bevor Dateianhänge gesendet werden können",
 diff --git a/apps/web/src/i18n/translations/en.json b/apps/web/src/i18n/translations/en.json
-index 2e58d2575d730d2b4bb1cf7b056b5ff8315697c7..4cfe65b6f4cda297c3f9e8f340cffd76ac9198a4 100644
+index fd3e8b6fb53d20da1450004d5f5a6fbb51de90f7..d6ea0104d4fd2be694e30e33a22def04b597e167 100644
 --- a/apps/web/src/i18n/translations/en.json
 +++ b/apps/web/src/i18n/translations/en.json
 @@ -3596,12 +3596,11 @@
@@ -378,7 +378,7 @@ index 2e58d2575d730d2b4bb1cf7b056b5ff8315697c7..4cfe65b6f4cda297c3f9e8f340cffd76
    "e4b9b6e99d9b6da1": "Context compacts automatically when needed.",
    "57e30468577bb989": "Waiting for the server before file attachments can send",
 diff --git a/apps/web/src/i18n/translations/es.json b/apps/web/src/i18n/translations/es.json
-index fdad4dc3c59232e0e42099b2ea43a8f399bbd623..bce53e6a0863abc1e172ec12d8794131ceb039c2 100644
+index fd13fa1cba6968d1ef72ab51b4c9087c7fa3513d..2b81783b1f5f2e9a8e0987c89a3c47c0e6b356e2 100644
 --- a/apps/web/src/i18n/translations/es.json
 +++ b/apps/web/src/i18n/translations/es.json
 @@ -3596,12 +3596,11 @@
@@ -407,7 +407,7 @@ index fdad4dc3c59232e0e42099b2ea43a8f399bbd623..bce53e6a0863abc1e172ec12d8794131
    "e4b9b6e99d9b6da1": "El contexto se compacta automáticamente cuando hace falta.",
    "57e30468577bb989": "Esperando al servidor para poder enviar los archivos adjuntos",
 diff --git a/apps/web/src/i18n/translations/fr.json b/apps/web/src/i18n/translations/fr.json
-index 1081e518d4b5b7a6bd800c4a9c45c04540d70640..64943642ba0865750d239973c1549463b517702b 100644
+index 99a18ce75af5f69bcbc20a57264db5bcb8840242..9b695d581943df8d1066ed0cf711412ff1a616fc 100644
 --- a/apps/web/src/i18n/translations/fr.json
 +++ b/apps/web/src/i18n/translations/fr.json
 @@ -3596,12 +3596,11 @@
@@ -436,7 +436,7 @@ index 1081e518d4b5b7a6bd800c4a9c45c04540d70640..64943642ba0865750d239973c1549463
    "e4b9b6e99d9b6da1": "Le contexte est compacté automatiquement si nécessaire.",
    "57e30468577bb989": "En attente du serveur avant de pouvoir envoyer les pièces jointes",
 diff --git a/apps/web/src/i18n/translations/ja.json b/apps/web/src/i18n/translations/ja.json
-index 965bf8e853e8a2575f0132441641d8c428e3c155..283b5e75891638c2eab01e84500848d3958f0f20 100644
+index 7040a500090f7eb740095f9751a920f1805cc1db..2838a0a5281686c7cd3fa93e6eaa7dff03d538da 100644
 --- a/apps/web/src/i18n/translations/ja.json
 +++ b/apps/web/src/i18n/translations/ja.json
 @@ -3592,12 +3592,11 @@
@@ -465,7 +465,7 @@ index 965bf8e853e8a2575f0132441641d8c428e3c155..283b5e75891638c2eab01e84500848d3
    "e4b9b6e99d9b6da1": "コンテキストは必要に応じて自動的に圧縮されます。",
    "57e30468577bb989": "ファイルの添付を送信できるようになるまでサーバーを待っています",
 diff --git a/apps/web/src/i18n/translations/ko.json b/apps/web/src/i18n/translations/ko.json
-index d83f1fc6725b6a9f1e63112ad9a5083476902056..03afcd08cb5c97d356a05775ea6e088a3baaab17 100644
+index 00e933d8219bd64d25273774a8b5a34e916b7383..9af20cca53451ff96dc25ea1bd0f3edcc4a5fcc8 100644
 --- a/apps/web/src/i18n/translations/ko.json
 +++ b/apps/web/src/i18n/translations/ko.json
 @@ -3592,12 +3592,11 @@
@@ -494,7 +494,7 @@ index d83f1fc6725b6a9f1e63112ad9a5083476902056..03afcd08cb5c97d356a05775ea6e088a
    "e4b9b6e99d9b6da1": "필요할 때 컨텍스트를 자동으로 압축합니다.",
    "57e30468577bb989": "파일 첨부를 보내기 전에 서버를 기다리는 중",
 diff --git a/apps/web/src/i18n/translations/pt-BR.json b/apps/web/src/i18n/translations/pt-BR.json
-index 2d6f7954ee5b4807fd497e3b5d07dfb29d8a1da6..163ddac6f8cebba3aa626f1304f3753c8bb84b80 100644
+index 21fa89e814b0c61d5de6cf49fca02d13043ee640..c9fcc811ccac18db12224d28754e9b0f284c1aa9 100644
 --- a/apps/web/src/i18n/translations/pt-BR.json
 +++ b/apps/web/src/i18n/translations/pt-BR.json
 @@ -3596,12 +3596,11 @@
@@ -523,7 +523,7 @@ index 2d6f7954ee5b4807fd497e3b5d07dfb29d8a1da6..163ddac6f8cebba3aa626f1304f3753c
    "e4b9b6e99d9b6da1": "O contexto é compactado automaticamente quando necessário.",
    "57e30468577bb989": "Aguardando o servidor para poder enviar anexos de arquivo",
 diff --git a/apps/web/src/i18n/translations/ru.json b/apps/web/src/i18n/translations/ru.json
-index 5229532b3c46c7279c0f5025ba75e2017b99ea14..04c7648090f02b0d0c905047b74d0733537167af 100644
+index 3a38382a596f9cbb1df208f936f3a535cc91b2c7..5ec6917b8cba50dc66c6a62d54c737a8c4da275a 100644
 --- a/apps/web/src/i18n/translations/ru.json
 +++ b/apps/web/src/i18n/translations/ru.json
 @@ -3596,12 +3596,11 @@
@@ -552,7 +552,7 @@ index 5229532b3c46c7279c0f5025ba75e2017b99ea14..04c7648090f02b0d0c905047b74d0733
    "e4b9b6e99d9b6da1": "Контекст сжимается автоматически по мере необходимости.",
    "57e30468577bb989": "Ожидание сервера для отправки вложений",
 diff --git a/apps/web/src/i18n/translations/sv.json b/apps/web/src/i18n/translations/sv.json
-index 42d8279bb1ec43d4fee3ef7d23c08c1524e2fd6f..9785c71f30f3bf82aa2491ba7665c03cbd7ea07d 100644
+index 6c15f98d5d1696b7f2126ff1d952aba790df538a..b75db22d7ef086bd002a9c7d98f26c7bfa5e64ce 100644
 --- a/apps/web/src/i18n/translations/sv.json
 +++ b/apps/web/src/i18n/translations/sv.json
 @@ -3596,12 +3596,11 @@
@@ -581,7 +581,7 @@ index 42d8279bb1ec43d4fee3ef7d23c08c1524e2fd6f..9785c71f30f3bf82aa2491ba7665c03c
    "e4b9b6e99d9b6da1": "Kontexten komprimeras automatiskt vid behov.",
    "57e30468577bb989": "Väntar på servern innan filbilagor kan skickas",
 diff --git a/apps/web/src/i18n/translations/zh.json b/apps/web/src/i18n/translations/zh.json
-index be72f649529c1a131b3012cb1fa74d9748a354bc..f5414c9016ac66fdaec9c3f645701597fa344c06 100644
+index fbcf31ab9523d51ccada23a766cdfff6e8d7d9a4..505833665c76fd04d2878cb684d461e11be23d52 100644
 --- a/apps/web/src/i18n/translations/zh.json
 +++ b/apps/web/src/i18n/translations/zh.json
 @@ -3601,12 +3601,11 @@
