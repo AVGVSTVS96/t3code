@@ -36,7 +36,7 @@ index 86b104a45e638d7a203658cda7f3033c6b2e4f54..0f7e39c9ae768beaeea83a82e311a85f
              { tag_name: "v1.0.0-preview.20260925.1", draft: true },
              { tag_name: "v1.0.0-preview.20260924.3" },
 diff --git a/apps/server/src/cli/update.test.ts b/apps/server/src/cli/update.test.ts
-index 2de00fc24bf5484ee951d11c41d0e6ee80f40d44..16ac3eae07bd6e9a94ebeb493c273161635427aa 100644
+index dbe471d077a3bded9125266f3bb0b0b43a5868be..8dc5ccf05e584b877594c443e0855976adf8cbdf 100644
 --- a/apps/server/src/cli/update.test.ts
 +++ b/apps/server/src/cli/update.test.ts
 @@ -58,7 +58,7 @@ it.effect("authenticates each release page until the requested channel is found"
@@ -49,7 +49,7 @@ index 2de00fc24bf5484ee951d11c41d0e6ee80f40d44..16ac3eae07bd6e9a94ebeb493c273161
        assert.equal(request.headers.authorization, "Bearer gh-token");
        const page = url.searchParams.get("page") ?? "";
 diff --git a/packages/shared/src/cliRelease.ts b/packages/shared/src/cliRelease.ts
-index 07a0c73b179471784801612f23356c223149aecd..f541fe696fe21e12d0a8115797ac942e580e6d0e 100644
+index 55d2bc7667b689a16597b20c02fc866315624b18..96774ccfbf6e55a71774ce264331ab2589b7bf05 100644
 --- a/packages/shared/src/cliRelease.ts
 +++ b/packages/shared/src/cliRelease.ts
 @@ -3,7 +3,7 @@ import * as Schema from "effect/Schema";

@@ -1,5 +1,5 @@
 diff --git a/apps/web/src/components/chat/ChatHeader.tsx b/apps/web/src/components/chat/ChatHeader.tsx
-index fc85231139a287e5909c0904ea3f8878c029a988..7cef469f7afc4ed86008f82369d4665613fd0dc6 100644
+index 0b11a6c7f1242acb77be369e19f8d10074d4a5cb..571c845e4b88bb5fa3c556008f96e8d8ba339e15 100644
 --- a/apps/web/src/components/chat/ChatHeader.tsx
 +++ b/apps/web/src/components/chat/ChatHeader.tsx
 @@ -88,6 +88,15 @@ export const ChatHeader = memo(function ChatHeader({
