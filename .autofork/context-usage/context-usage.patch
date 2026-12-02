@@ -1,8 +1,8 @@
 diff --git a/apps/web/src/components/ChatView.tsx b/apps/web/src/components/ChatView.tsx
-index 462b97944116099279b300007a81e83f39401b46..8e754caa723814e3c958f159be3accd2a3179a9f 100644
+index 7dc3bdb53adece90283a913a90223f82266a2e20..d36205a679abef03f166b1b7d92bd6f9d512edb5 100644
 --- a/apps/web/src/components/ChatView.tsx
 +++ b/apps/web/src/components/ChatView.tsx
-@@ -373,7 +373,7 @@ import { ComposerBannerStack, type ComposerBannerStackItem } from "./chat/Compos
+@@ -379,7 +379,7 @@ import { ComposerBannerStack, type ComposerBannerStackItem } from "./chat/Compos
  import { modelFallbackBannerItem } from "./chat/ComposerUsageLimits";
  import { ComposerSurface } from "./chat/ComposerSurface";
  import { resolveThreadSyncPhase } from "../threadSync";
@@ -11,7 +11,7 @@ index 462b97944116099279b300007a81e83f39401b46..8e754caa723814e3c958f159be3accd2
  import {
    deriveLatestContextWindowSnapshot,
    hasDismissedResumeCompaction,
-@@ -2715,38 +2715,44 @@ export default function ChatView(props: ChatViewProps) {
+@@ -2753,38 +2753,44 @@ export default function ChatView(props: ChatViewProps) {
    const freshSessionPending = freshSessionAvailable && freshSessionArmed;
    // The context window is the current conversation's, so neither a handoff destination nor
    // the fresh session armed by /clear inherits it.
@@ -73,7 +73,7 @@ index 462b97944116099279b300007a81e83f39401b46..8e754caa723814e3c958f159be3accd2
        return next;
      });
    };
-@@ -2764,7 +2770,7 @@ export default function ChatView(props: ChatViewProps) {
+@@ -2802,7 +2808,7 @@ export default function ChatView(props: ChatViewProps) {
    });
    const toggleKeepFullHistory = () => {
      cancelHeldComposerSend(composerDraftTargetKey);
@@ -82,7 +82,7 @@ index 462b97944116099279b300007a81e83f39401b46..8e754caa723814e3c958f159be3accd2
    };
    const toggleKeepFullHistoryStable = useStableCallback(toggleKeepFullHistory);
    const armFreshSessionStable = useStableCallback(() => armFreshSession(routeThreadKey));
-@@ -3250,7 +3256,7 @@ export default function ChatView(props: ChatViewProps) {
+@@ -3289,7 +3295,7 @@ export default function ChatView(props: ChatViewProps) {
      },
      setFeedbackSubmissionsByThreadKey,
      setThreadError,
@@ -91,7 +91,7 @@ index 462b97944116099279b300007a81e83f39401b46..8e754caa723814e3c958f159be3accd2
      anchorNewTurn,
      acknowledgeActiveThreadWoke,
      onSideChat: sideChat.available ? sendSideChatStable : undefined,
-@@ -3975,7 +3981,15 @@ export default function ChatView(props: ChatViewProps) {
+@@ -4033,7 +4039,15 @@ export default function ChatView(props: ChatViewProps) {
                                  }
                                  resumeCompactionTokens={resumeCompactionTokens}
                                  keepFullHistory={keepFullHistory}
@@ -109,7 +109,7 @@ index 462b97944116099279b300007a81e83f39401b46..8e754caa723814e3c958f159be3accd2
                                  sideChatDisabledReason={sideChatDisabledReason}
                                  onFreshSession={
 diff --git a/apps/web/src/components/chat/ChatComposer.tsx b/apps/web/src/components/chat/ChatComposer.tsx
-index 0469f9f16137be559bdc9d343ff41b2a56e621d3..f1d2d7c32e2869d278c33e6d013af83ffc11f77b 100644
+index 5f035e50dd782cfc07a0eb1eee0da419b6c1c3b5..f2598b159207667053f8822b5b3d31804ef0df18 100644
 --- a/apps/web/src/components/chat/ChatComposer.tsx
 +++ b/apps/web/src/components/chat/ChatComposer.tsx
 @@ -441,7 +441,8 @@ export interface ChatComposerProps {
@@ -122,7 +122,7 @@ index 0469f9f16137be559bdc9d343ff41b2a56e621d3..f1d2d7c32e2869d278c33e6d013af83f
    onUsageLimitsCommand?: (() => void) | undefined;
    sideChatAvailable?: boolean;
    sideChatDisabledReason?: string | null;
-@@ -4337,6 +4338,7 @@ export const ChatComposer = memo(function ChatComposer(props: ChatComposerProps)
+@@ -4339,6 +4340,7 @@ export const ChatComposer = memo(function ChatComposer(props: ChatComposerProps)
                      hideCompactToggle={dictationTakesFooter}
                      keepFullHistory={props.keepFullHistory}
                      onToggleKeepFullHistory={props.onToggleKeepFullHistory}
@@ -131,10 +131,10 @@ index 0469f9f16137be559bdc9d343ff41b2a56e621d3..f1d2d7c32e2869d278c33e6d013af83f
                      {speechInput.available ? (
                        <>
 diff --git a/apps/web/src/components/chat/ComposerFooterControls.tsx b/apps/web/src/components/chat/ComposerFooterControls.tsx
-index e49005753287b551aaabdcde9dc381e43179ad79..d6a85e813ad42cd169259f3920353628cd548672 100644
+index 26d5e970df6a37bea4f931d81353efb601d89c35..b9778ca20c74a76f5578fd8a7054cbc75566e9c7 100644
 --- a/apps/web/src/components/chat/ComposerFooterControls.tsx
 +++ b/apps/web/src/components/chat/ComposerFooterControls.tsx
-@@ -231,7 +231,8 @@ export const ComposerFooterPrimaryActions = memo(function ComposerFooterPrimaryA
+@@ -225,7 +225,8 @@ export const ComposerFooterPrimaryActions = memo(function ComposerFooterPrimaryA
    compactBeforeSendTokens: number | null;
    hideCompactToggle: boolean;
    keepFullHistory: boolean;
@@ -144,7 +144,7 @@ index e49005753287b551aaabdcde9dc381e43179ad79..d6a85e813ad42cd169259f3920353628
  }) {
    return (
      <>
-@@ -263,6 +264,7 @@ export const ComposerFooterPrimaryActions = memo(function ComposerFooterPrimaryA
+@@ -257,6 +258,7 @@ export const ComposerFooterPrimaryActions = memo(function ComposerFooterPrimaryA
          hideCompactToggle={props.hideCompactToggle}
          keepFullHistory={props.keepFullHistory}
          onToggleKeepFullHistory={props.onToggleKeepFullHistory}
@@ -153,7 +153,7 @@ index e49005753287b551aaabdcde9dc381e43179ad79..d6a85e813ad42cd169259f3920353628
          {props.children}
        </ComposerPrimaryActions>
 diff --git a/apps/web/src/components/chat/ComposerPrimaryActions.tsx b/apps/web/src/components/chat/ComposerPrimaryActions.tsx
-index 68babd478ef75cc4488ebc126443acd255d09ace..734b6aa6558159443c5d330d48511bb96a64ee39 100644
+index 315f90461dcbe7170b17e9de099b6ed4e3aeb1c4..30bee674d81e2630ff57321f3e6ba47f3282dfad 100644
 --- a/apps/web/src/components/chat/ComposerPrimaryActions.tsx
 +++ b/apps/web/src/components/chat/ComposerPrimaryActions.tsx
 @@ -69,7 +69,8 @@ interface ComposerPrimaryActionsProps {
@@ -183,16 +183,14 @@ index 68babd478ef75cc4488ebc126443acd255d09ace..734b6aa6558159443c5d330d48511bb9
 +  const compactsBeforeSend = canToggleCompact && !keepFullHistory;
  
    const submitLabel = showResume
-     ? gt("Resume thread")
-@@ -517,33 +520,37 @@ export const ComposerPrimaryActions = memo(function ComposerPrimaryActions({
+     ? gt`Resume thread`
+@@ -511,31 +514,33 @@ export const ComposerPrimaryActions = memo(function ComposerPrimaryActions({
              type="button"
              className="flex h-7 shrink-0 cursor-pointer items-center gap-1.5 rounded-(--control-radius) px-2 font-medium text-base text-foreground/80 tabular-nums outline-none hover:bg-accent hover:text-foreground focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-64 sm:text-sm aria-pressed:bg-accent/60 aria-pressed:text-foreground [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:text-muted-foreground"
              {...pointerFocusProps}
 -            aria-pressed={!keepFullHistory}
 +            aria-pressed={compactsBeforeSend}
-             aria-label={gt("Compact {tokens} tokens of history before sending", {
-               tokens: compactTokens,
-             })}
+             aria-label={gt`Compact ${{ tokens: compactTokens }} tokens of history before sending`}
 -            disabled={!canOperateThread}
 +            disabled={!canOperateThread || !canToggleCompact}
              onClick={onToggleKeepFullHistory}
@@ -202,27 +200,25 @@ index 68babd478ef75cc4488ebc126443acd255d09ace..734b6aa6558159443c5d330d48511bb9
            <>
 -            <div>
 -              {keepFullHistory
--                ? gt("Next send keeps all {tokens} tokens.", { tokens: compactTokens })
--                : gt("Next send compacts {tokens} tokens first.", { tokens: compactTokens })}
+-                ? gt`Next send keeps all ${{ tokens: compactTokens }} tokens.`
+-                : gt`Next send compacts ${{ tokens: compactTokens }} tokens first.`}
 -            </div>
 -            <div>
--              {keepFullHistory ? gt("Click to compact first") : gt("Click to keep full history")}
+-              {keepFullHistory ? gt`Click to compact first` : gt`Click to keep full history`}
 -            </div>
 +            {canToggleCompact ? (
 +              <>
 +                <div>
 +                  {compactsBeforeSend
-+                    ? gt("Next send compacts {tokens} tokens first.", { tokens: compactTokens })
-+                    : gt("Next send keeps all {tokens} tokens.", { tokens: compactTokens })}
++                    ? gt`Next send compacts ${{ tokens: compactTokens }} tokens first.`
++                    : gt`Next send keeps all ${{ tokens: compactTokens }} tokens.`}
 +                </div>
 +                <div>
-+                  {compactsBeforeSend
-+                    ? gt("Click to keep full history")
-+                    : gt("Click to compact first")}
++                  {compactsBeforeSend ? gt`Click to keep full history` : gt`Click to compact first`}
 +                </div>
 +              </>
 +            ) : (
-+              <div>{gt("{tokens} tokens in context", { tokens: compactTokens })}</div>
++              <div>{gt`${{ tokens: compactTokens }} tokens in context`}</div>
 +            )}
 +            {promptCacheStatus ? <div>{promptCacheStatus}</div> : null}
            </>
@@ -231,14 +227,14 @@ index 68babd478ef75cc4488ebc126443acd255d09ace..734b6aa6558159443c5d330d48511bb9
          <Minimize2Icon aria-hidden="true" />
 -        <span className="@max-[480px]/composer-surface:hidden">
 -          {keepFullHistory
--            ? gt("Keep", { $context: "keep full history instead of compacting" })
--            : gt("Compact", { $context: "verb, compact history before sending" })}
+-            ? gt({ context: "keep full history instead of compacting" })`Keep`
+-            : gt({ context: "verb, compact history before sending" })`Compact`}
 -        </span>
          <span className="text-muted-foreground">{compactTokens}</span>
        </SharedTooltipTrigger>
        {children}
 diff --git a/apps/web/src/components/chat/compaction.logic.ts b/apps/web/src/components/chat/compaction.logic.ts
-index 706fde340c583d84ffbf949bcb921841cfc3c44d..3e83e0e6b5566d94d2984a559dd661f0c71a67a2 100644
+index fa64242981b68a031efdd91b921a1394f3e0c3b2..06b155fd1154d680df784d72e3d7f2dd0d2f0a8a 100644
 --- a/apps/web/src/components/chat/compaction.logic.ts
 +++ b/apps/web/src/components/chat/compaction.logic.ts
 @@ -1,4 +1,8 @@
@@ -259,7 +255,7 @@ index 706fde340c583d84ffbf949bcb921841cfc3c44d..3e83e0e6b5566d94d2984a559dd661f0
  
  function providerSupportsManualCompaction(
    provider: ProviderInstanceEntry | null | undefined,
-@@ -37,6 +42,28 @@ export function hasAvailableCompactionProvider(input: {
+@@ -37,6 +42,24 @@ export function hasAvailableCompactionProvider(input: {
    );
  }
  
@@ -274,14 +270,10 @@ index 706fde340c583d84ffbf949bcb921841cfc3c44d..3e83e0e6b5566d94d2984a559dd661f0
 +  const now = Date.now();
 +  return expiresAtMs > now
 +    ? resolve(
-+        msg("Prompt cache warm. {expiresIn}", {
-+          expiresIn: formatExpiresInLabel(expiresAt, now, resolve),
-+        }),
++        msg`Prompt cache warm. ${{ expiresIn: formatExpiresInLabel(expiresAt, now, resolve) }}`,
 +      )
 +    : resolve(
-+        msg("Prompt cache expired {ago}", {
-+          ago: formatRelativeTimeLabel(expiresAt, now, resolve),
-+        }),
++        msg`Prompt cache expired ${{ ago: formatRelativeTimeLabel(expiresAt, now, resolve) }}`,
 +      );
 +}
 +
@@ -289,10 +281,10 @@ index 706fde340c583d84ffbf949bcb921841cfc3c44d..3e83e0e6b5566d94d2984a559dd661f0
    autoCompactThreshold?: number | null,
    resolve: MessageResolver = m,
 diff --git a/apps/web/src/components/chat/useComposerSend.ts b/apps/web/src/components/chat/useComposerSend.ts
-index 06d565a55a6fa7565619f1f4baf10aec4d09da19..ed83288214374013ce48867aaefb60bc1bbaddfe 100644
+index 5970d1bbc174e8e5f900697ae27bec762cbef1de..dcae3abb29e261d6a3c74497f5329e5462af6024 100644
 --- a/apps/web/src/components/chat/useComposerSend.ts
 +++ b/apps/web/src/components/chat/useComposerSend.ts
-@@ -295,7 +295,7 @@ interface ComposerSendInput {
+@@ -296,7 +296,7 @@ interface ComposerSendInput {
      SetStateAction<Record<string, ReadonlyArray<CodexFeedbackSubmission>>>
    >;
    readonly setThreadError: ReturnType<typeof makeThreadErrorSetter>;
@@ -301,7 +293,7 @@ index 06d565a55a6fa7565619f1f4baf10aec4d09da19..ed83288214374013ce48867aaefb60bc
    readonly anchorNewTurn: TimelineFollow["anchorNewTurn"];
    readonly acknowledgeActiveThreadWoke: () => void;
    /** Resolves true once the side chat started and got the message. */
-@@ -388,7 +388,7 @@ export function useComposerSend(input: ComposerSendInput) {
+@@ -389,7 +389,7 @@ export function useComposerSend(input: ComposerSendInput) {
      optimisticBlobPreviews,
      setFeedbackSubmissionsByThreadKey,
      setThreadError,
@@ -310,7 +302,7 @@ index 06d565a55a6fa7565619f1f4baf10aec4d09da19..ed83288214374013ce48867aaefb60bc
      anchorNewTurn,
      acknowledgeActiveThreadWoke,
      onSideChat,
-@@ -1704,7 +1704,7 @@ export function useComposerSend(input: ComposerSendInput) {
+@@ -1702,7 +1702,7 @@ export function useComposerSend(input: ComposerSendInput) {
              checkoutPullRequestUrl,
            );
          }
@@ -320,292 +312,255 @@ index 06d565a55a6fa7565619f1f4baf10aec4d09da19..ed83288214374013ce48867aaefb60bc
          clearUsageLimitsFor(routeThreadKey);
          if (turnUsesAttachmentUploads) {
 diff --git a/apps/web/src/i18n/translations/de.json b/apps/web/src/i18n/translations/de.json
-index 9fe1743e0aecacb42673792690f3fb95935a6297..3dda1ec7b303056647b6cf4168cc47ae20f70c1a 100644
+index 0c5ff60baabe7ec72c43e7b0e5552d3f7957c125..74a9ea487eaa159e60c4aa2f4cf618ff0f223564 100644
 --- a/apps/web/src/i18n/translations/de.json
 +++ b/apps/web/src/i18n/translations/de.json
-@@ -3597,12 +3597,11 @@
-   "35e0b8f7418b4a86": "Klicken zum Einreihen, {modifier}-Klick zum Umlenken",
-   "eed080cf5eb25bfd": "{tokens} Tokens Verlauf zusammenfassen, dann senden",
-   "e4116d7f64a6f593": "{tokens} Tokens Verlauf vor dem Senden komprimieren",
--  "d6143c122719b099": "Behalten",
--  "7335dc479a68818e": "Komprimieren",
--  "b2411ad43ce3b143": "Beim nächsten Senden bleiben alle {tokens} Tokens erhalten.",
-   "ab6720311ff3140d": "Beim nächsten Senden werden zuerst {tokens} Tokens komprimiert.",
--  "1486a422ba77a084": "Klicken, um zuerst zu komprimieren",
-+  "b2411ad43ce3b143": "Beim nächsten Senden bleiben alle {tokens} Tokens erhalten.",
-   "b971f881c5dc4fca": "Klicken, um den vollständigen Verlauf zu behalten",
-+  "1486a422ba77a084": "Klicken, um zuerst zu komprimieren",
-+  "401cfdba49d96e51": "{tokens} Tokens im Kontext",
-   "89426e9b039148d7": "Spracheingabe fehlgeschlagen",
-   "2220a0fbb5b6fa47": "Modell wird heruntergeladen {percent} %",
-   "5c05b24be2880672": "Aufnahme",
-@@ -4869,6 +4868,8 @@
-   "b6d2a7ac2a8eac1e": "Sie wurde möglicherweise entfernt. Der ausgewählte Text ist weiterhin in deinem Zitat gespeichert.",
-   "be69a90d3d68d0d6": "Das Zitat bezieht sich nicht auf eine Antwort des Assistenten",
-   "fc7d59b60c3b7d46": "Der ausgewählte Text ist weiterhin in deinem Zitat gespeichert.",
-+  "ea468e8c9a3509d2": "Prompt-Cache warm. {expiresIn}",
-+  "4ece1577635c6bcf": "Prompt-Cache abgelaufen {ago}",
-   "8520b1297f0efd9b": "Wird bei etwa {tokens} Tokens automatisch komprimiert.",
-   "e4b9b6e99d9b6da1": "Der Kontext wird bei Bedarf automatisch komprimiert.",
-   "57e30468577bb989": "Warte auf den Server, bevor Dateianhänge gesendet werden können",
+@@ -9469,8 +9469,7 @@
+   "9019ea486c8c2827": ["Beim nächsten Senden werden zuerst ", ["tokens"], " Tokens komprimiert."],
+   "cd47d1c21cf0e7be": "Klicken, um zuerst zu komprimieren",
+   "71469d9788f25f92": "Klicken, um den vollständigen Verlauf zu behalten",
+-  "5ee0a4ddf93a60c6": "Behalten",
+-  "5f99025eb98f010d": "Komprimieren",
++  "81fed57e16dc85ea": [["tokens"], " Tokens im Kontext"],
+   "10365074973908d6": "Spracheingabe fehlgeschlagen",
+   "0c9a4cf1a81a384e": ["Modell wird heruntergeladen ", ["percent"], " %"],
+   "b40f317a248dc666": "Aufnahme",
+@@ -11096,6 +11095,8 @@
+   "908cb49cd4195300": "Sie wurde möglicherweise entfernt. Der ausgewählte Text ist weiterhin in deinem Zitat gespeichert.",
+   "93df0db4a795b0c2": "Das Zitat bezieht sich nicht auf eine Antwort des Assistenten",
+   "8b12cec191057d09": "Der ausgewählte Text ist weiterhin in deinem Zitat gespeichert.",
++  "2da1972289898a43": ["Prompt-Cache warm. ", ["expiresIn"]],
++  "b0d660e192ee0efc": ["Prompt-Cache abgelaufen ", ["ago"]],
+   "0114626b2f60c7b9": ["Wird bei etwa ", ["tokens"], " Tokens automatisch komprimiert."],
+   "6aa6204471bcf63b": "Der Kontext wird bei Bedarf automatisch komprimiert.",
+   "599230b637e5b1a8": "Warte auf den Server, bevor Dateianhänge gesendet werden können",
 diff --git a/apps/web/src/i18n/translations/en.json b/apps/web/src/i18n/translations/en.json
-index fd3e8b6fb53d20da1450004d5f5a6fbb51de90f7..d6ea0104d4fd2be694e30e33a22def04b597e167 100644
+index 90ff51402baf6931eb52cc5ab30b0ab1e3cb241d..66731e71128dac96aa976eb65a43ecbca2a0fbb5 100644
 --- a/apps/web/src/i18n/translations/en.json
 +++ b/apps/web/src/i18n/translations/en.json
-@@ -3596,12 +3596,11 @@
-   "35e0b8f7418b4a86": "Click to queue, {modifier}-click to steer",
-   "eed080cf5eb25bfd": "Summarize {tokens} tokens of history, then send",
-   "e4116d7f64a6f593": "Compact {tokens} tokens of history before sending",
--  "d6143c122719b099": "Keep",
--  "7335dc479a68818e": "Compact",
--  "b2411ad43ce3b143": "Next send keeps all {tokens} tokens.",
-   "ab6720311ff3140d": "Next send compacts {tokens} tokens first.",
--  "1486a422ba77a084": "Click to compact first",
-+  "b2411ad43ce3b143": "Next send keeps all {tokens} tokens.",
-   "b971f881c5dc4fca": "Click to keep full history",
-+  "1486a422ba77a084": "Click to compact first",
-+  "401cfdba49d96e51": "{tokens} tokens in context",
-   "89426e9b039148d7": "Voice input failed",
-   "2220a0fbb5b6fa47": "Downloading model {percent}%",
-   "5c05b24be2880672": "Recording",
-@@ -4868,6 +4867,8 @@
-   "b6d2a7ac2a8eac1e": "It may have been removed. The selected text is still saved in your citation.",
-   "be69a90d3d68d0d6": "The citation does not refer to an assistant response",
-   "fc7d59b60c3b7d46": "The selected text is still saved in your citation.",
-+  "ea468e8c9a3509d2": "Prompt cache warm. {expiresIn}",
-+  "4ece1577635c6bcf": "Prompt cache expired {ago}",
-   "8520b1297f0efd9b": "Compacts automatically at about {tokens} tokens.",
-   "e4b9b6e99d9b6da1": "Context compacts automatically when needed.",
-   "57e30468577bb989": "Waiting for the server before file attachments can send",
+@@ -9225,8 +9225,7 @@
+   "9019ea486c8c2827": ["Next send compacts ", ["tokens"], " tokens first."],
+   "cd47d1c21cf0e7be": "Click to compact first",
+   "71469d9788f25f92": "Click to keep full history",
+-  "5ee0a4ddf93a60c6": "Keep",
+-  "5f99025eb98f010d": "Compact",
++  "81fed57e16dc85ea": [["tokens"], " tokens in context"],
+   "10365074973908d6": "Voice input failed",
+   "0c9a4cf1a81a384e": ["Downloading model ", ["percent"], "%"],
+   "b40f317a248dc666": "Recording",
+@@ -10801,6 +10800,8 @@
+   "908cb49cd4195300": "It may have been removed. The selected text is still saved in your citation.",
+   "93df0db4a795b0c2": "The citation does not refer to an assistant response",
+   "8b12cec191057d09": "The selected text is still saved in your citation.",
++  "2da1972289898a43": ["Prompt cache warm. ", ["expiresIn"]],
++  "b0d660e192ee0efc": ["Prompt cache expired ", ["ago"]],
+   "0114626b2f60c7b9": ["Compacts automatically at about ", ["tokens"], " tokens."],
+   "6aa6204471bcf63b": "Context compacts automatically when needed.",
+   "599230b637e5b1a8": "Waiting for the server before file attachments can send",
 diff --git a/apps/web/src/i18n/translations/es.json b/apps/web/src/i18n/translations/es.json
-index fd13fa1cba6968d1ef72ab51b4c9087c7fa3513d..2b81783b1f5f2e9a8e0987c89a3c47c0e6b356e2 100644
+index 0ebd1c554e0c9c52556b1ebf5490e2a356547a09..8b24515fe15b9aaf828be230a39cfaf53973c4de 100644
 --- a/apps/web/src/i18n/translations/es.json
 +++ b/apps/web/src/i18n/translations/es.json
-@@ -3596,12 +3596,11 @@
-   "35e0b8f7418b4a86": "Clic para poner en cola, {modifier}-clic para redirigir",
-   "eed080cf5eb25bfd": "Resumir {tokens} tokens del historial y enviar",
-   "e4116d7f64a6f593": "Compactar {tokens} tokens del historial antes de enviar",
--  "d6143c122719b099": "Conservar",
--  "7335dc479a68818e": "Compactar",
--  "b2411ad43ce3b143": "El próximo envío conserva los {tokens} tokens.",
-   "ab6720311ff3140d": "El próximo envío compacta primero {tokens} tokens.",
--  "1486a422ba77a084": "Clic para compactar primero",
-+  "b2411ad43ce3b143": "El próximo envío conserva los {tokens} tokens.",
-   "b971f881c5dc4fca": "Clic para conservar todo el historial",
-+  "1486a422ba77a084": "Clic para compactar primero",
-+  "401cfdba49d96e51": "{tokens} tokens en el contexto",
-   "89426e9b039148d7": "Falló la entrada de voz",
-   "2220a0fbb5b6fa47": "Descargando el modelo {percent} %",
-   "5c05b24be2880672": "Grabando",
-@@ -4866,6 +4865,8 @@
-   "b6d2a7ac2a8eac1e": "Puede que se haya quitado. El texto seleccionado sigue guardado en tu cita.",
-   "be69a90d3d68d0d6": "La cita no hace referencia a una respuesta del asistente",
-   "fc7d59b60c3b7d46": "El texto seleccionado sigue guardado en tu cita.",
-+  "ea468e8c9a3509d2": "Caché del prompt activa. {expiresIn}",
-+  "4ece1577635c6bcf": "Caché del prompt caducó {ago}",
-   "8520b1297f0efd9b": "Se compacta automáticamente hacia los {tokens} tokens.",
-   "e4b9b6e99d9b6da1": "El contexto se compacta automáticamente cuando hace falta.",
-   "57e30468577bb989": "Esperando al servidor para poder enviar los archivos adjuntos",
+@@ -9380,8 +9380,7 @@
+   "9019ea486c8c2827": ["El próximo envío compacta primero ", ["tokens"], " tokens."],
+   "cd47d1c21cf0e7be": "Clic para compactar primero",
+   "71469d9788f25f92": "Clic para conservar todo el historial",
+-  "5ee0a4ddf93a60c6": "Conservar",
+-  "5f99025eb98f010d": "Compactar",
++  "81fed57e16dc85ea": [["tokens"], " tokens en el contexto"],
+   "10365074973908d6": "Falló la entrada de voz",
+   "0c9a4cf1a81a384e": ["Descargando el modelo ", ["percent"], " %"],
+   "b40f317a248dc666": "Grabando",
+@@ -10962,6 +10961,8 @@
+   "908cb49cd4195300": "Puede que se haya quitado. El texto seleccionado sigue guardado en tu cita.",
+   "93df0db4a795b0c2": "La cita no hace referencia a una respuesta del asistente",
+   "8b12cec191057d09": "El texto seleccionado sigue guardado en tu cita.",
++  "2da1972289898a43": ["Caché del prompt activa. ", ["expiresIn"]],
++  "b0d660e192ee0efc": ["Caché del prompt caducó ", ["ago"]],
+   "0114626b2f60c7b9": ["Se compacta automáticamente hacia los ", ["tokens"], " tokens."],
+   "6aa6204471bcf63b": "El contexto se compacta automáticamente cuando hace falta.",
+   "599230b637e5b1a8": "Esperando al servidor para poder enviar los archivos adjuntos",
 diff --git a/apps/web/src/i18n/translations/fr.json b/apps/web/src/i18n/translations/fr.json
-index 99a18ce75af5f69bcbc20a57264db5bcb8840242..9b695d581943df8d1066ed0cf711412ff1a616fc 100644
+index c4d6d0f07143af868e23929863c78bb095bb7425..87089d6cfbda4c7cae202b58a4f38eb7d0451a29 100644
 --- a/apps/web/src/i18n/translations/fr.json
 +++ b/apps/web/src/i18n/translations/fr.json
-@@ -3596,12 +3596,11 @@
-   "35e0b8f7418b4a86": "Cliquez pour mettre en file d’attente, {modifier}-clic pour réorienter",
-   "eed080cf5eb25bfd": "Résumer {tokens} tokens d’historique, puis envoyer",
-   "e4116d7f64a6f593": "Compacter {tokens} tokens d’historique avant l’envoi",
--  "d6143c122719b099": "Garder",
--  "7335dc479a68818e": "Compacter",
--  "b2411ad43ce3b143": "Le prochain envoi garde les {tokens} tokens.",
-   "ab6720311ff3140d": "Le prochain envoi compacte d’abord {tokens} tokens.",
--  "1486a422ba77a084": "Cliquez pour compacter d’abord",
-+  "b2411ad43ce3b143": "Le prochain envoi garde les {tokens} tokens.",
-   "b971f881c5dc4fca": "Cliquez pour garder tout l’historique",
-+  "1486a422ba77a084": "Cliquez pour compacter d’abord",
-+  "401cfdba49d96e51": "{tokens} jetons dans le contexte",
-   "89426e9b039148d7": "Échec de la saisie vocale",
-   "2220a0fbb5b6fa47": "Téléchargement du modèle {percent} %",
-   "5c05b24be2880672": "Enregistrement",
-@@ -4867,6 +4866,8 @@
-   "b6d2a7ac2a8eac1e": "Elle a peut-être été supprimée. Le texte sélectionné reste enregistré dans votre citation.",
-   "be69a90d3d68d0d6": "La citation ne renvoie pas à une réponse de l’assistant",
-   "fc7d59b60c3b7d46": "Le texte sélectionné reste enregistré dans votre citation.",
-+  "ea468e8c9a3509d2": "Cache du prompt actif. {expiresIn}",
-+  "4ece1577635c6bcf": "Cache du prompt expiré {ago}",
-   "8520b1297f0efd9b": "Compactage automatique vers {tokens} tokens.",
-   "e4b9b6e99d9b6da1": "Le contexte est compacté automatiquement si nécessaire.",
-   "57e30468577bb989": "En attente du serveur avant de pouvoir envoyer les pièces jointes",
+@@ -9450,8 +9450,7 @@
+   "9019ea486c8c2827": ["Le prochain envoi compacte d’abord ", ["tokens"], " tokens."],
+   "cd47d1c21cf0e7be": "Cliquez pour compacter d’abord",
+   "71469d9788f25f92": "Cliquez pour garder tout l’historique",
+-  "5ee0a4ddf93a60c6": "Garder",
+-  "5f99025eb98f010d": "Compacter",
++  "81fed57e16dc85ea": [["tokens"], " jetons dans le contexte"],
+   "10365074973908d6": "Échec de la saisie vocale",
+   "0c9a4cf1a81a384e": ["Téléchargement du modèle ", ["percent"], " %"],
+   "b40f317a248dc666": "Enregistrement",
+@@ -11039,6 +11038,8 @@
+   "908cb49cd4195300": "Elle a peut-être été supprimée. Le texte sélectionné reste enregistré dans votre citation.",
+   "93df0db4a795b0c2": "La citation ne renvoie pas à une réponse de l’assistant",
+   "8b12cec191057d09": "Le texte sélectionné reste enregistré dans votre citation.",
++  "2da1972289898a43": ["Cache du prompt actif. ", ["expiresIn"]],
++  "b0d660e192ee0efc": ["Cache du prompt expiré ", ["ago"]],
+   "0114626b2f60c7b9": ["Compactage automatique vers ", ["tokens"], " tokens."],
+   "6aa6204471bcf63b": "Le contexte est compacté automatiquement si nécessaire.",
+   "599230b637e5b1a8": "En attente du serveur avant de pouvoir envoyer les pièces jointes",
 diff --git a/apps/web/src/i18n/translations/ja.json b/apps/web/src/i18n/translations/ja.json
-index 7040a500090f7eb740095f9751a920f1805cc1db..2838a0a5281686c7cd3fa93e6eaa7dff03d538da 100644
+index cf5ff31bf2ae4df15175e9455fe78b1b960476e8..773a3dcb71c62dd0f90c5d367d0341ce7e041376 100644
 --- a/apps/web/src/i18n/translations/ja.json
 +++ b/apps/web/src/i18n/translations/ja.json
-@@ -3592,12 +3592,11 @@
-   "35e0b8f7418b4a86": "クリックでキューに追加、{modifier}+クリックで軌道修正",
-   "eed080cf5eb25bfd": "履歴の {tokens} トークンを要約してから送信",
-   "e4116d7f64a6f593": "送信前に履歴の {tokens} トークンを圧縮",
--  "d6143c122719b099": "維持",
--  "7335dc479a68818e": "圧縮",
--  "b2411ad43ce3b143": "次の送信では {tokens} トークンすべてを維持します。",
-   "ab6720311ff3140d": "次の送信では先に {tokens} トークンを圧縮します。",
--  "1486a422ba77a084": "クリックすると先に圧縮します",
-+  "b2411ad43ce3b143": "次の送信では {tokens} トークンすべてを維持します。",
-   "b971f881c5dc4fca": "クリックすると完全な履歴を維持します",
-+  "1486a422ba77a084": "クリックすると先に圧縮します",
-+  "401cfdba49d96e51": "コンテキスト内に {tokens} トークン",
-   "89426e9b039148d7": "音声入力に失敗しました",
-   "2220a0fbb5b6fa47": "モデルをダウンロードしています {percent}%",
-   "5c05b24be2880672": "録音中",
-@@ -4855,6 +4854,8 @@
-   "b6d2a7ac2a8eac1e": "削除された可能性があります。選択したテキストは引用に保存されたままです。",
-   "be69a90d3d68d0d6": "この引用はアシスタントの応答を参照していません",
-   "fc7d59b60c3b7d46": "選択したテキストは引用に保存されたままです。",
-+  "ea468e8c9a3509d2": "プロンプトキャッシュは有効です。{expiresIn}",
-+  "4ece1577635c6bcf": "プロンプトキャッシュは期限切れです({ago})",
-   "8520b1297f0efd9b": "約 {tokens} トークンで自動的に圧縮されます。",
-   "e4b9b6e99d9b6da1": "コンテキストは必要に応じて自動的に圧縮されます。",
-   "57e30468577bb989": "ファイルの添付を送信できるようになるまでサーバーを待っています",
+@@ -8905,8 +8905,7 @@
+   "9019ea486c8c2827": ["次の送信では先に ", ["tokens"], " トークンを圧縮します。"],
+   "cd47d1c21cf0e7be": "クリックすると先に圧縮します",
+   "71469d9788f25f92": "クリックすると完全な履歴を維持します",
+-  "5ee0a4ddf93a60c6": "維持",
+-  "5f99025eb98f010d": "圧縮",
++  "81fed57e16dc85ea": ["コンテキスト内に ", ["tokens"], " トークン"],
+   "10365074973908d6": "音声入力に失敗しました",
+   "0c9a4cf1a81a384e": ["モデルをダウンロードしています ", ["percent"], "%"],
+   "b40f317a248dc666": "録音中",
+@@ -10476,6 +10475,8 @@
+   "908cb49cd4195300": "削除された可能性があります。選択したテキストは引用に保存されたままです。",
+   "93df0db4a795b0c2": "この引用はアシスタントの応答を参照していません",
+   "8b12cec191057d09": "選択したテキストは引用に保存されたままです。",
++  "2da1972289898a43": ["プロンプトキャッシュは有効です。", ["expiresIn"]],
++  "b0d660e192ee0efc": ["プロンプトキャッシュは期限切れです(", ["ago"], ")"],
+   "0114626b2f60c7b9": ["約 ", ["tokens"], " トークンで自動的に圧縮されます。"],
+   "6aa6204471bcf63b": "コンテキストは必要に応じて自動的に圧縮されます。",
+   "599230b637e5b1a8": "ファイルの添付を送信できるようになるまでサーバーを待っています",
 diff --git a/apps/web/src/i18n/translations/ko.json b/apps/web/src/i18n/translations/ko.json
-index 00e933d8219bd64d25273774a8b5a34e916b7383..9af20cca53451ff96dc25ea1bd0f3edcc4a5fcc8 100644
+index 685d69ffddd37092fd920cac224bd3d4ec767a2a..2bd6bd4b461f7dfa58a6489c1edceafd2fb332e0 100644
 --- a/apps/web/src/i18n/translations/ko.json
 +++ b/apps/web/src/i18n/translations/ko.json
-@@ -3592,12 +3592,11 @@
-   "35e0b8f7418b4a86": "클릭하면 대기열에 추가, {modifier}-클릭하면 방향 조정",
-   "eed080cf5eb25bfd": "기록의 토큰 {tokens}개를 요약한 후 보내기",
-   "e4116d7f64a6f593": "보내기 전에 기록의 토큰 {tokens}개 압축",
--  "d6143c122719b099": "유지",
--  "7335dc479a68818e": "압축",
--  "b2411ad43ce3b143": "다음 전송 시 토큰 {tokens}개를 모두 유지합니다.",
-   "ab6720311ff3140d": "다음 전송 시 먼저 토큰 {tokens}개를 압축합니다.",
--  "1486a422ba77a084": "클릭하면 먼저 압축",
-+  "b2411ad43ce3b143": "다음 전송 시 토큰 {tokens}개를 모두 유지합니다.",
-   "b971f881c5dc4fca": "클릭하면 전체 기록 유지",
-+  "1486a422ba77a084": "클릭하면 먼저 압축",
-+  "401cfdba49d96e51": "컨텍스트에 토큰 {tokens}개",
-   "89426e9b039148d7": "음성 입력 실패",
-   "2220a0fbb5b6fa47": "모델 다운로드 중 {percent}%",
-   "5c05b24be2880672": "녹음 중",
-@@ -4852,6 +4851,8 @@
-   "b6d2a7ac2a8eac1e": "삭제되었을 수 있습니다. 선택한 텍스트는 인용에 그대로 저장되어 있습니다.",
-   "be69a90d3d68d0d6": "인용이 어시스턴트 응답을 가리키지 않습니다",
-   "fc7d59b60c3b7d46": "선택한 텍스트는 인용에 그대로 저장되어 있습니다.",
-+  "ea468e8c9a3509d2": "프롬프트 캐시 활성. {expiresIn}",
-+  "4ece1577635c6bcf": "프롬프트 캐시 만료 {ago}",
-   "8520b1297f0efd9b": "약 {tokens}토큰에서 자동으로 압축합니다.",
-   "e4b9b6e99d9b6da1": "필요할 때 컨텍스트를 자동으로 압축합니다.",
-   "57e30468577bb989": "파일 첨부를 보내기 전에 서버를 기다리는 중",
+@@ -8799,8 +8799,7 @@
+   "9019ea486c8c2827": ["다음 전송 시 먼저 토큰 ", ["tokens"], "개를 압축합니다."],
+   "cd47d1c21cf0e7be": "클릭하면 먼저 압축",
+   "71469d9788f25f92": "클릭하면 전체 기록 유지",
+-  "5ee0a4ddf93a60c6": "유지",
+-  "5f99025eb98f010d": "압축",
++  "81fed57e16dc85ea": ["컨텍스트에 토큰 ", ["tokens"], "개"],
+   "10365074973908d6": "음성 입력 실패",
+   "0c9a4cf1a81a384e": ["모델 다운로드 중 ", ["percent"], "%"],
+   "b40f317a248dc666": "녹음 중",
+@@ -10334,6 +10333,8 @@
+   "908cb49cd4195300": "삭제되었을 수 있습니다. 선택한 텍스트는 인용에 그대로 저장되어 있습니다.",
+   "93df0db4a795b0c2": "인용이 어시스턴트 응답을 가리키지 않습니다",
+   "8b12cec191057d09": "선택한 텍스트는 인용에 그대로 저장되어 있습니다.",
++  "2da1972289898a43": ["프롬프트 캐시 활성. ", ["expiresIn"]],
++  "b0d660e192ee0efc": ["프롬프트 캐시 만료 ", ["ago"]],
+   "0114626b2f60c7b9": ["약 ", ["tokens"], "토큰에서 자동으로 압축합니다."],
+   "6aa6204471bcf63b": "필요할 때 컨텍스트를 자동으로 압축합니다.",
+   "599230b637e5b1a8": "파일 첨부를 보내기 전에 서버를 기다리는 중",
+diff --git a/apps/web/src/i18n/translations/pl.json b/apps/web/src/i18n/translations/pl.json
+index 740f85d2f34ada0f11334fdc8dbffe99f8e8f3ca..c32482e573ffed7ef70a9a7296699aae4348611e 100644
+--- a/apps/web/src/i18n/translations/pl.json
++++ b/apps/web/src/i18n/translations/pl.json
+@@ -10327,8 +10327,7 @@
+   "9019ea486c8c2827": ["Następne wysłanie najpierw skompaktuje ", ["tokens"], " tokenów."],
+   "cd47d1c21cf0e7be": "Kliknij, aby najpierw skompaktować",
+   "71469d9788f25f92": "Kliknij, aby zachować pełną historię",
+-  "5ee0a4ddf93a60c6": "Zachowaj",
+-  "5f99025eb98f010d": "Skompaktuj",
++  "81fed57e16dc85ea": [["tokens"], " tokens in context"],
+   "10365074973908d6": "Wprowadzanie głosowe nie powiodło się",
+   "0c9a4cf1a81a384e": ["Pobieranie modelu ", ["percent"], "%"],
+   "b40f317a248dc666": "Nagrywanie",
+@@ -11953,6 +11952,8 @@
+   "908cb49cd4195300": "Mogła zostać usunięta. Zaznaczony tekst jest nadal zapisany w Twoim cytacie.",
+   "93df0db4a795b0c2": "Cytat nie odnosi się do odpowiedzi asystenta",
+   "8b12cec191057d09": "Zaznaczony tekst jest nadal zapisany w Twoim cytacie.",
++  "2da1972289898a43": ["Prompt cache warm. ", ["expiresIn"]],
++  "b0d660e192ee0efc": ["Prompt cache expired ", ["ago"]],
+   "0114626b2f60c7b9": ["Kompaktuje automatycznie przy około ", ["tokens"], " tokenów."],
+   "6aa6204471bcf63b": "Kontekst kompaktuje się automatycznie, gdy trzeba.",
+   "599230b637e5b1a8": "Oczekiwanie na serwer, zanim będzie można wysłać załączniki plików",
 diff --git a/apps/web/src/i18n/translations/pt-BR.json b/apps/web/src/i18n/translations/pt-BR.json
-index 21fa89e814b0c61d5de6cf49fca02d13043ee640..c9fcc811ccac18db12224d28754e9b0f284c1aa9 100644
+index 82140d78c78cb135aec06cd0de4f4e2cb4d282a9..ff5d90f34b4446218a1b6f8235c5221c8f390baf 100644
 --- a/apps/web/src/i18n/translations/pt-BR.json
 +++ b/apps/web/src/i18n/translations/pt-BR.json
-@@ -3596,12 +3596,11 @@
-   "35e0b8f7418b4a86": "Clique para enfileirar, {modifier}-clique para direcionar",
-   "eed080cf5eb25bfd": "Resumir {tokens} tokens do histórico e enviar",
-   "e4116d7f64a6f593": "Compactar {tokens} tokens do histórico antes de enviar",
--  "d6143c122719b099": "Manter",
--  "7335dc479a68818e": "Compactar",
--  "b2411ad43ce3b143": "O próximo envio mantém todos os {tokens} tokens.",
-   "ab6720311ff3140d": "O próximo envio compacta {tokens} tokens antes.",
--  "1486a422ba77a084": "Clique para compactar antes",
-+  "b2411ad43ce3b143": "O próximo envio mantém todos os {tokens} tokens.",
-   "b971f881c5dc4fca": "Clique para manter o histórico completo",
-+  "1486a422ba77a084": "Clique para compactar antes",
-+  "401cfdba49d96e51": "{tokens} tokens no contexto",
-   "89426e9b039148d7": "Falha na entrada de voz",
-   "2220a0fbb5b6fa47": "Baixando o modelo {percent}%",
-   "5c05b24be2880672": "Gravando",
-@@ -4866,6 +4865,8 @@
-   "b6d2a7ac2a8eac1e": "Ela pode ter sido removida. O texto selecionado continua salvo na sua citação.",
-   "be69a90d3d68d0d6": "A citação não se refere a uma resposta do assistente",
-   "fc7d59b60c3b7d46": "O texto selecionado continua salvo na sua citação.",
-+  "ea468e8c9a3509d2": "Cache do prompt ativo. {expiresIn}",
-+  "4ece1577635c6bcf": "Cache do prompt expirou {ago}",
-   "8520b1297f0efd9b": "Compacta automaticamente em cerca de {tokens} tokens.",
-   "e4b9b6e99d9b6da1": "O contexto é compactado automaticamente quando necessário.",
-   "57e30468577bb989": "Aguardando o servidor para poder enviar anexos de arquivo",
+@@ -9420,8 +9420,7 @@
+   "9019ea486c8c2827": ["O próximo envio compacta ", ["tokens"], " tokens antes."],
+   "cd47d1c21cf0e7be": "Clique para compactar antes",
+   "71469d9788f25f92": "Clique para manter o histórico completo",
+-  "5ee0a4ddf93a60c6": "Manter",
+-  "5f99025eb98f010d": "Compactar",
++  "81fed57e16dc85ea": [["tokens"], " tokens no contexto"],
+   "10365074973908d6": "Falha na entrada de voz",
+   "0c9a4cf1a81a384e": ["Baixando o modelo ", ["percent"], "%"],
+   "b40f317a248dc666": "Gravando",
+@@ -11002,6 +11001,8 @@
+   "908cb49cd4195300": "Ela pode ter sido removida. O texto selecionado continua salvo na sua citação.",
+   "93df0db4a795b0c2": "A citação não se refere a uma resposta do assistente",
+   "8b12cec191057d09": "O texto selecionado continua salvo na sua citação.",
++  "2da1972289898a43": ["Cache do prompt ativo. ", ["expiresIn"]],
++  "b0d660e192ee0efc": ["Cache do prompt expirou ", ["ago"]],
+   "0114626b2f60c7b9": ["Compacta automaticamente em cerca de ", ["tokens"], " tokens."],
+   "6aa6204471bcf63b": "O contexto é compactado automaticamente quando necessário.",
+   "599230b637e5b1a8": "Aguardando o servidor para poder enviar anexos de arquivo",
 diff --git a/apps/web/src/i18n/translations/ru.json b/apps/web/src/i18n/translations/ru.json
-index 3a38382a596f9cbb1df208f936f3a535cc91b2c7..5ec6917b8cba50dc66c6a62d54c737a8c4da275a 100644
+index c025851ec6f67bd46288f38d07a6ffe3ba5d9a40..384d0bcbd1d7d2ba0e9e69ea478ad2a685300978 100644
 --- a/apps/web/src/i18n/translations/ru.json
 +++ b/apps/web/src/i18n/translations/ru.json
-@@ -3596,12 +3596,11 @@
-   "35e0b8f7418b4a86": "Нажмите, чтобы поставить в очередь; {modifier}+нажатие — скорректировать",
-   "eed080cf5eb25bfd": "Свести историю ({tokens} токенов) и отправить",
-   "e4116d7f64a6f593": "Сжать историю ({tokens} токенов) перед отправкой",
--  "d6143c122719b099": "Оставить",
--  "7335dc479a68818e": "Сжать",
--  "b2411ad43ce3b143": "Следующая отправка сохранит все токены ({tokens}).",
-   "ab6720311ff3140d": "Следующая отправка сначала сожмёт токены ({tokens}).",
--  "1486a422ba77a084": "Нажмите, чтобы сначала сжать",
-+  "b2411ad43ce3b143": "Следующая отправка сохранит все токены ({tokens}).",
-   "b971f881c5dc4fca": "Нажмите, чтобы сохранить всю историю",
-+  "1486a422ba77a084": "Нажмите, чтобы сначала сжать",
-+  "401cfdba49d96e51": "{tokens} токенов в контексте",
-   "89426e9b039148d7": "Ошибка голосового ввода",
-   "2220a0fbb5b6fa47": "Загрузка модели {percent}%",
-   "5c05b24be2880672": "Запись",
-@@ -4866,6 +4865,8 @@
-   "b6d2a7ac2a8eac1e": "Возможно, он удалён. Выделенный текст по-прежнему сохранён в цитате.",
-   "be69a90d3d68d0d6": "Цитата не ссылается на ответ ассистента",
-   "fc7d59b60c3b7d46": "Выделенный текст по-прежнему сохранён в цитате.",
-+  "ea468e8c9a3509d2": "Кэш промпта активен. {expiresIn}",
-+  "4ece1577635c6bcf": "Кэш промпта истёк {ago}",
-   "8520b1297f0efd9b": "Автоматическое сжатие примерно при {tokens} токенов.",
-   "e4b9b6e99d9b6da1": "Контекст сжимается автоматически по мере необходимости.",
-   "57e30468577bb989": "Ожидание сервера для отправки вложений",
+@@ -10250,8 +10250,7 @@
+   "9019ea486c8c2827": ["Следующая отправка сначала сожмёт токены (", ["tokens"], ")."],
+   "cd47d1c21cf0e7be": "Нажмите, чтобы сначала сжать",
+   "71469d9788f25f92": "Нажмите, чтобы сохранить всю историю",
+-  "5ee0a4ddf93a60c6": "Оставить",
+-  "5f99025eb98f010d": "Сжать",
++  "81fed57e16dc85ea": [["tokens"], " токенов в контексте"],
+   "10365074973908d6": "Ошибка голосового ввода",
+   "0c9a4cf1a81a384e": ["Загрузка модели ", ["percent"], "%"],
+   "b40f317a248dc666": "Запись",
+@@ -11877,6 +11876,8 @@
+   "908cb49cd4195300": "Возможно, он удалён. Выделенный текст по-прежнему сохранён в цитате.",
+   "93df0db4a795b0c2": "Цитата не ссылается на ответ ассистента",
+   "8b12cec191057d09": "Выделенный текст по-прежнему сохранён в цитате.",
++  "2da1972289898a43": ["Кэш промпта активен. ", ["expiresIn"]],
++  "b0d660e192ee0efc": ["Кэш промпта истёк ", ["ago"]],
+   "0114626b2f60c7b9": ["Автоматическое сжатие примерно при ", ["tokens"], " токенов."],
+   "6aa6204471bcf63b": "Контекст сжимается автоматически по мере необходимости.",
+   "599230b637e5b1a8": "Ожидание сервера для отправки вложений",
 diff --git a/apps/web/src/i18n/translations/sv.json b/apps/web/src/i18n/translations/sv.json
-index 6c15f98d5d1696b7f2126ff1d952aba790df538a..b75db22d7ef086bd002a9c7d98f26c7bfa5e64ce 100644
+index 897fe246ce4c48252ab6b2f00ea8c0dc55c5572c..7b6239b9f1319503573e1869c9179b2f3ed34165 100644
 --- a/apps/web/src/i18n/translations/sv.json
 +++ b/apps/web/src/i18n/translations/sv.json
-@@ -3596,12 +3596,11 @@
-   "35e0b8f7418b4a86": "Klicka för att köa, {modifier}-klicka för att styra om",
-   "eed080cf5eb25bfd": "Sammanfatta {tokens} token historik och skicka sedan",
-   "e4116d7f64a6f593": "Komprimera {tokens} token historik innan du skickar",
--  "d6143c122719b099": "Behåll",
--  "7335dc479a68818e": "Komprimera",
--  "b2411ad43ce3b143": "Nästa sändning behåller alla {tokens} token.",
-   "ab6720311ff3140d": "Nästa sändning komprimerar {tokens} token först.",
--  "1486a422ba77a084": "Klicka för att komprimera först",
-+  "b2411ad43ce3b143": "Nästa sändning behåller alla {tokens} token.",
-   "b971f881c5dc4fca": "Klicka för att behålla hela historiken",
-+  "1486a422ba77a084": "Klicka för att komprimera först",
-+  "401cfdba49d96e51": "{tokens} tokens i kontexten",
-   "89426e9b039148d7": "Röstinmatningen misslyckades",
-   "2220a0fbb5b6fa47": "Laddar ned modell {percent} %",
-   "5c05b24be2880672": "Spelar in",
-@@ -4867,6 +4866,8 @@
-   "b6d2a7ac2a8eac1e": "Det kan ha tagits bort. Den markerade texten finns fortfarande sparad i ditt citat.",
-   "be69a90d3d68d0d6": "Citatet hänvisar inte till ett assistentsvar",
-   "fc7d59b60c3b7d46": "Den markerade texten finns fortfarande sparad i ditt citat.",
-+  "ea468e8c9a3509d2": "Promptcachen är varm. {expiresIn}",
-+  "4ece1577635c6bcf": "Promptcachen gick ut {ago}",
-   "8520b1297f0efd9b": "Komprimeras automatiskt vid cirka {tokens} token.",
-   "e4b9b6e99d9b6da1": "Kontexten komprimeras automatiskt vid behov.",
-   "57e30468577bb989": "Väntar på servern innan filbilagor kan skickas",
+@@ -9336,8 +9336,7 @@
+   "9019ea486c8c2827": ["Nästa sändning komprimerar ", ["tokens"], " token först."],
+   "cd47d1c21cf0e7be": "Klicka för att komprimera först",
+   "71469d9788f25f92": "Klicka för att behålla hela historiken",
+-  "5ee0a4ddf93a60c6": "Behåll",
+-  "5f99025eb98f010d": "Komprimera",
++  "81fed57e16dc85ea": [["tokens"], " tokens i kontexten"],
+   "10365074973908d6": "Röstinmatningen misslyckades",
+   "0c9a4cf1a81a384e": ["Laddar ned modell ", ["percent"], " %"],
+   "b40f317a248dc666": "Spelar in",
+@@ -10927,6 +10926,8 @@
+   "908cb49cd4195300": "Det kan ha tagits bort. Den markerade texten finns fortfarande sparad i ditt citat.",
+   "93df0db4a795b0c2": "Citatet hänvisar inte till ett assistentsvar",
+   "8b12cec191057d09": "Den markerade texten finns fortfarande sparad i ditt citat.",
++  "2da1972289898a43": ["Promptcachen är varm. ", ["expiresIn"]],
++  "b0d660e192ee0efc": ["Promptcachen gick ut ", ["ago"]],
+   "0114626b2f60c7b9": ["Komprimeras automatiskt vid cirka ", ["tokens"], " token."],
+   "6aa6204471bcf63b": "Kontexten komprimeras automatiskt vid behov.",
+   "599230b637e5b1a8": "Väntar på servern innan filbilagor kan skickas",
 diff --git a/apps/web/src/i18n/translations/zh.json b/apps/web/src/i18n/translations/zh.json
-index fbcf31ab9523d51ccada23a766cdfff6e8d7d9a4..505833665c76fd04d2878cb684d461e11be23d52 100644
+index 1acee9a44e61a844b3bbd3a6132d46a1b59b2b2f..7de04c2580269440e00a021a2b8b57fa5c48a408 100644
 --- a/apps/web/src/i18n/translations/zh.json
 +++ b/apps/web/src/i18n/translations/zh.json
-@@ -3601,12 +3601,11 @@
-   "35e0b8f7418b4a86": "点击以加入队列，{modifier}+点击以引导",
-   "eed080cf5eb25bfd": "先总结 {tokens} token 的历史记录，再发送",
-   "e4116d7f64a6f593": "发送前压缩 {tokens} token 的历史记录",
--  "d6143c122719b099": "保留",
--  "7335dc479a68818e": "压缩",
--  "b2411ad43ce3b143": "下次发送时保留全部 {tokens} token。",
-   "ab6720311ff3140d": "下次发送前先压缩 {tokens} token。",
--  "1486a422ba77a084": "点击以先压缩历史记录",
-+  "b2411ad43ce3b143": "下次发送时保留全部 {tokens} token。",
-   "b971f881c5dc4fca": "点击以保留完整历史记录",
-+  "1486a422ba77a084": "点击以先压缩历史记录",
-+  "401cfdba49d96e51": "上下文中有 {tokens} 个 token",
-   "89426e9b039148d7": "语音输入失败",
-   "2220a0fbb5b6fa47": "正在下载模型 {percent}%",
-   "5c05b24be2880672": "正在录音",
-@@ -4872,6 +4871,8 @@
-   "b6d2a7ac2a8eac1e": "它可能已被删除。选中的文字仍保存在你的引用中。",
-   "be69a90d3d68d0d6": "这个引用指向的不是助手回复",
-   "fc7d59b60c3b7d46": "选中的文字仍保存在你的引用中。",
-+  "ea468e8c9a3509d2": "提示缓存有效。{expiresIn}",
-+  "4ece1577635c6bcf": "提示缓存已过期 {ago}",
-   "8520b1297f0efd9b": "大约 {tokens} token 时会自动压缩。",
-   "e4b9b6e99d9b6da1": "上下文会在需要时自动压缩。",
-   "57e30468577bb989": "正在等待服务器，之后才能发送文件附件",
+@@ -8579,8 +8579,7 @@
+   "9019ea486c8c2827": ["下次发送前先压缩 ", ["tokens"], " token。"],
+   "cd47d1c21cf0e7be": "点击以先压缩历史记录",
+   "71469d9788f25f92": "点击以保留完整历史记录",
+-  "5ee0a4ddf93a60c6": "保留",
+-  "5f99025eb98f010d": "压缩",
++  "81fed57e16dc85ea": ["上下文中有 ", ["tokens"], " 个 token"],
+   "10365074973908d6": "语音输入失败",
+   "0c9a4cf1a81a384e": ["正在下载模型 ", ["percent"], "%"],
+   "b40f317a248dc666": "正在录音",
+@@ -10110,6 +10109,8 @@
+   "908cb49cd4195300": "它可能已被删除。选中的文字仍保存在你的引用中。",
+   "93df0db4a795b0c2": "这个引用指向的不是助手回复",
+   "8b12cec191057d09": "选中的文字仍保存在你的引用中。",
++  "2da1972289898a43": ["提示缓存有效。", ["expiresIn"]],
++  "b0d660e192ee0efc": ["提示缓存已过期 ", ["ago"]],
+   "0114626b2f60c7b9": ["大约 ", ["tokens"], " token 时会自动压缩。"],
+   "6aa6204471bcf63b": "上下文会在需要时自动压缩。",
+   "599230b637e5b1a8": "正在等待服务器，之后才能发送文件附件",

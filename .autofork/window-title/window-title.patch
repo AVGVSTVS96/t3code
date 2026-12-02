@@ -1,10 +1,10 @@
 diff --git a/apps/web/src/components/chat/ChatHeader.tsx b/apps/web/src/components/chat/ChatHeader.tsx
-index 0b11a6c7f1242acb77be369e19f8d10074d4a5cb..571c845e4b88bb5fa3c556008f96e8d8ba339e15 100644
+index 97210da3cefc9459470d66d9a3c6965522f107dc..51df0eec3db731e2cfeea9441503b3a845a839c0 100644
 --- a/apps/web/src/components/chat/ChatHeader.tsx
 +++ b/apps/web/src/components/chat/ChatHeader.tsx
 @@ -88,6 +88,15 @@ export const ChatHeader = memo(function ChatHeader({
    const gt = useGT();
-   const activeProjectName = activeProject?.isScratch ? gt("No project") : activeProject?.title;
+   const activeProjectName = activeProject?.isScratch ? gt`No project` : activeProject?.title;
    const activeProjectCwd = activeProject?.workspaceRoot ?? null;
 +  useEffect(() => {
 +    const appTitle = document.title;
