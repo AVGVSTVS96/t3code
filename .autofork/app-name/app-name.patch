@@ -66,10 +66,10 @@ index 3071a6c0956ee665b9b9ff0416f965c9731caed1..e31801094daa275fc348c6473d5996f4
  }
  
 diff --git a/scripts/build-desktop-artifact.ts b/scripts/build-desktop-artifact.ts
-index 860be1f5c646b315a0af73ad2e259b59bd835716..facfaf1f1e422e3c112766d4cec987365b866bc2 100644
+index 862a30ee0af42846e5fc7fc80cf54aad54da8a0f..838b48fa3dc9573b41ccd6972c35f890c48a17d9 100644
 --- a/scripts/build-desktop-artifact.ts
 +++ b/scripts/build-desktop-artifact.ts
-@@ -2797,10 +2797,8 @@ export function resolvePackageManagerUserAgent(packageManager: string): string {
+@@ -2796,10 +2796,8 @@ export function resolvePackageManagerUserAgent(packageManager: string): string {
    return `${trimmed.slice(0, versionSeparator)}/${trimmed.slice(versionSeparator + 1)}`;
  }
  

@@ -1,8 +1,8 @@
 diff --git a/scripts/build-desktop-artifact.test.ts b/scripts/build-desktop-artifact.test.ts
-index eca7c02892ea9b3fc84b2b1db46af082a7e05e48..a842b9772a9c29620c84ee97fb6929c3f838a8c7 100644
+index a5fd8054a5b34087275089ce55e37f99545bd820..49eea0a5f6707c5369ac4052ae17852f8db05453 100644
 --- a/scripts/build-desktop-artifact.test.ts
 +++ b/scripts/build-desktop-artifact.test.ts
-@@ -1801,6 +1801,25 @@ it.layer(NodeServices.layer)("build-desktop-artifact", (it) => {
+@@ -1800,6 +1800,25 @@ it.layer(NodeServices.layer)("build-desktop-artifact", (it) => {
      assert.notInclude(error.message, secret);
    });
  
@@ -29,10 +29,10 @@ index eca7c02892ea9b3fc84b2b1db46af082a7e05e48..a842b9772a9c29620c84ee97fb6929c3
      Effect.gen(function* () {
        const signedWinConfig = (hostPlatform: string) =>
 diff --git a/scripts/build-desktop-artifact.ts b/scripts/build-desktop-artifact.ts
-index facfaf1f1e422e3c112766d4cec987365b866bc2..74407047907dcd65103fd961d6946eb9ae60b9a6 100644
+index 838b48fa3dc9573b41ccd6972c35f890c48a17d9..f6c16467942d478697754357920eb501a5e1dad6 100644
 --- a/scripts/build-desktop-artifact.ts
 +++ b/scripts/build-desktop-artifact.ts
-@@ -2929,7 +2929,8 @@ export const createBuildConfig = Effect.fn("createBuildConfig")(function* (
+@@ -2928,7 +2928,8 @@ export const createBuildConfig = Effect.fn("createBuildConfig")(function* (
            role: "Viewer",
          },
        ],
