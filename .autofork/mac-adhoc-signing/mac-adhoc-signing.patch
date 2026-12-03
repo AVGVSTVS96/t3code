@@ -1,8 +1,8 @@
 diff --git a/scripts/build-desktop-artifact.test.ts b/scripts/build-desktop-artifact.test.ts
-index d9a8ab2ac95eb5597f4f6aa60ed216f2a9d87f0b..3413514bf2679841e6f40368b1578cba7ca873a8 100644
+index eca7c02892ea9b3fc84b2b1db46af082a7e05e48..a842b9772a9c29620c84ee97fb6929c3f838a8c7 100644
 --- a/scripts/build-desktop-artifact.test.ts
 +++ b/scripts/build-desktop-artifact.test.ts
-@@ -1800,6 +1800,25 @@ it.layer(NodeServices.layer)("build-desktop-artifact", (it) => {
+@@ -1801,6 +1801,25 @@ it.layer(NodeServices.layer)("build-desktop-artifact", (it) => {
      assert.notInclude(error.message, secret);
    });
  
