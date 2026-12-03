@@ -230,6 +230,16 @@ function codeBlockElement(
   return undefined;
 }
 
+function isNativeWebLinkUrl(url: string): boolean {
+  if (!/^https?:\/\//i.test(url) || /\s/.test(url)) return false;
+  try {
+    const { protocol, hostname } = new URL(url);
+    return (protocol === "http:" || protocol === "https:") && hostname.length > 0;
+  } catch {
+    return false;
+  }
+}
+
 export function MobileEnrichedMarkdownText(props: SelectableMarkdownTextProps) {
   const { renderImage, resolveImageSource, fileEmbedLabel } = props;
   const gt = useGT();
@@ -344,30 +354,40 @@ export function MobileEnrichedMarkdownText(props: SelectableMarkdownTextProps) {
     else if (actionId === "enriched-share-link") void Share.share({ message: url });
     else onFileContextMenuAction?.(url, actionId);
   };
-  const linkContextMenuItems =
-    Platform.OS === "ios" && (fileContextMenu || props.onLinkPress || props.onImagePress)
-      ? Object.fromEntries(
-          linkUrls.map((url) => {
-            const menu = modelContextMenu(url) ??
-              fileContextMenu?.(url) ?? {
-                title: url,
-                actions: [
-                  { id: "enriched-open-link", title: gt`Open link` },
-                  { id: "enriched-copy-link", title: gt`Copy link` },
-                  { id: "enriched-share-link", title: gt`Share link` },
-                ],
-              };
-            return [
+  const linkContextMenuItems = (() => {
+    if (Platform.OS !== "ios" || !(fileContextMenu || props.onLinkPress || props.onImagePress)) {
+      return undefined;
+    }
+    const entries = linkUrls.flatMap((url) => {
+      // Leave plain http(s) URLs without a custom menu to UIKit's defaultMenu (Open in Safari, Reading List, Share).
+      const menu =
+        modelContextMenu(url) ??
+        fileContextMenu?.(url) ??
+        (!fileHrefs.has(url) && isNativeWebLinkUrl(url)
+          ? undefined
+          : {
+              title: url,
+              actions: [
+                { id: "enriched-open-link", title: gt`Open link` },
+                { id: "enriched-copy-link", title: gt`Copy link` },
+                { id: "enriched-share-link", title: gt`Share link` },
+              ],
+            });
+      return menu
+        ? [
+            [
               enrichedLinkVariantPattern(url),
               menu.actions.map((action) => ({
                 text: action.title,
                 disabled: "disabled" in action && action.disabled,
                 onPress: () => performMenuAction(url, action.id),
               })),
-            ];
-          }),
-        )
-      : undefined;
+            ] as const,
+          ]
+        : [];
+    });
+    return entries.length > 0 ? Object.fromEntries(entries) : undefined;
+  })();
   const contextClipboardFragment = useMemo(
     () => decodeComposerContextFragment(props.contextClipboardFragment),
     [props.contextClipboardFragment],
