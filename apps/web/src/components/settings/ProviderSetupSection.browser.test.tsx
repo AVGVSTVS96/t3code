@@ -281,4 +281,52 @@ describe("Antigravity setup", () => {
     expect(screen.button("Sign in")?.disabled).toBe(true);
     expect(setup.startAuth).not.toHaveBeenCalled();
   });
+
+  it("emphasizes only the active sign-in CTA across auth states", async () => {
+    resetSetup();
+    setup.auth = authState({ phase: "idle", flowId: null, authorizationUrl: null });
+    await using screen = await renderSetup();
+
+    expect(screen.button("Sign in")?.className).toContain("bg-primary");
+
+    await screen.rerender(section({ provider: { ...provider, installed: false } }));
+    expect(screen.button("Sign in")?.disabled).toBe(true);
+    expect(screen.button("Sign in")?.className).not.toContain("bg-primary");
+
+    await screen.rerender(
+      section({ provider: { ...provider, status: "ready", auth: { status: "authenticated" } } }),
+    );
+    expect(screen.button("Change account")?.className).not.toContain("bg-primary");
+
+    setup.auth = authState();
+    await screen.rerender(section());
+    expect(screen.button("Open browser")?.className).toContain("bg-primary");
+    expect(screen.button("Continue")?.className).not.toContain("bg-primary");
+
+    setup.auth = authState({
+      interaction: {
+        type: "credentials",
+        id: "cred-1",
+        fields: [{ name: "code", label: "Code from the Antigravity page", secret: true }],
+      },
+    });
+    await publish();
+    expect(screen.button("Open browser")?.className).toContain("bg-primary");
+    expect(screen.button("Connect")?.className).not.toContain("bg-primary");
+
+    await userEvent.fill(screen.getByLabelText("Code from the Antigravity page"), "auth-code");
+    expect(screen.button("Open browser")?.className).not.toContain("bg-primary");
+    expect(screen.button("Connect")?.className).toContain("bg-primary");
+
+    setup.auth = authState({
+      authorizationUrl: null,
+      interaction: {
+        type: "credentials",
+        id: "cred-2",
+        fields: [{ name: "apiKey", label: "API key", secret: true }],
+      },
+    });
+    await publish();
+    expect(screen.button("Connect")?.className).toContain("bg-primary");
+  });
 });

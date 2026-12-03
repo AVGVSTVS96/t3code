@@ -103,13 +103,18 @@ export function ProviderAuthenticationSection({
             ? gt`Connect on ${{ environment: environmentLabel }} to load models.`
             : gt`Sign in on ${{ environment: environmentLabel }}.`;
   const statusMessage = auth?.phase === "failed" ? auth.message : null;
-  const disabled = readOnly || pending || query.error !== null || isDiscovering;
+  const canInteract = !readOnly && query.error === null && !isDiscovering;
+  const disabled = !canInteract || pending;
+  const canStartSignIn = canInteract && provider.enabled && provider.installed && Boolean(auth);
   const draftId = `${auth?.flowId ?? ""}:${interaction?.id ?? ""}`;
   const values = draft.id === draftId ? draft.values : {};
   const url =
     interaction?.type === "browser" || interaction?.type === "deviceCode"
       ? interaction.url
       : auth?.authorizationUrl;
+  const hasCredentialInput =
+    interaction?.type === "credentials" &&
+    interaction.fields.some((field) => Boolean(values[field.name]?.trim()));
 
   async function run(command: () => Promise<AtomCommandResult<unknown, unknown>>) {
     if (pendingRef.current) return false;
@@ -233,7 +238,7 @@ export function ProviderAuthenticationSection({
             <>
               <Button
                 size="sm"
-                variant="outline"
+                variant={canInteract && !hasCredentialInput ? "default" : "outline"}
                 disabled={disabled}
                 onClick={() => void openBrowser()}
               >
@@ -304,8 +309,8 @@ export function ProviderAuthenticationSection({
             ) : !active && !needsExternalSetup && provider.setup?.canAuthenticate !== false ? (
               <Button
                 size="sm"
-                variant="outline"
-                disabled={disabled || !provider.enabled || !provider.installed || !auth}
+                variant={!signedIn && canStartSignIn ? "default" : "outline"}
+                disabled={!canStartSignIn || pending}
                 onClick={() =>
                   void run(() =>
                     start({
@@ -454,7 +459,7 @@ export function ProviderAuthenticationSection({
               <Button
                 type="submit"
                 size="sm"
-                variant="outline"
+                variant={canInteract && (!url || hasCredentialInput) ? "default" : "outline"}
                 className="w-fit"
                 disabled={disabled}
               >
