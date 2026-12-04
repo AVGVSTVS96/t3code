@@ -312,7 +312,7 @@ index 5970d1bbc174e8e5f900697ae27bec762cbef1de..dcae3abb29e261d6a3c74497f5329e54
          clearUsageLimitsFor(routeThreadKey);
          if (turnUsesAttachmentUploads) {
 diff --git a/apps/web/src/i18n/translations/de.json b/apps/web/src/i18n/translations/de.json
-index fad86172a1b9f0c4ad26c439a21d838001166a03..9eb316e95bd755f84193586ffd509d2a9bb431a2 100644
+index 71ccb248688d4ef30d4db2237c6dddb73fe3271e..b0d9daae1c62cc322d5eb3e5bc852e2492364c82 100644
 --- a/apps/web/src/i18n/translations/de.json
 +++ b/apps/web/src/i18n/translations/de.json
 @@ -9485,8 +9485,7 @@
@@ -335,7 +335,7 @@ index fad86172a1b9f0c4ad26c439a21d838001166a03..9eb316e95bd755f84193586ffd509d2a
    "6aa6204471bcf63b": "Der Kontext wird bei Bedarf automatisch komprimiert.",
    "599230b637e5b1a8": "Warte auf den Server, bevor Dateianhänge gesendet werden können",
 diff --git a/apps/web/src/i18n/translations/en.json b/apps/web/src/i18n/translations/en.json
-index b3173fb8cfa9ccaa0d209bb93e8dac12800af56f..2bfac97eb42781765def72914cd991ab33634182 100644
+index 8a21f01390ddb90970e61fe7bd565b160fbb798b..7269c67730b0bc51e79ccce15eb0f32ebd421968 100644
 --- a/apps/web/src/i18n/translations/en.json
 +++ b/apps/web/src/i18n/translations/en.json
 @@ -9241,8 +9241,7 @@
@@ -358,7 +358,7 @@ index b3173fb8cfa9ccaa0d209bb93e8dac12800af56f..2bfac97eb42781765def72914cd991ab
    "6aa6204471bcf63b": "Context compacts automatically when needed.",
    "599230b637e5b1a8": "Waiting for the server before file attachments can send",
 diff --git a/apps/web/src/i18n/translations/es.json b/apps/web/src/i18n/translations/es.json
-index 4713e6208b26efc6349d453fc935a69984599f6b..0a3079d1a7777caa51d0b5ce82c6109a9901b0ed 100644
+index ef214d194892a7099ff4e31bc32ac58248a2a141..8d8a54ca41cceea036c2f77c7cb8aaa5aaea3a0f 100644
 --- a/apps/web/src/i18n/translations/es.json
 +++ b/apps/web/src/i18n/translations/es.json
 @@ -9396,8 +9396,7 @@
@@ -381,7 +381,7 @@ index 4713e6208b26efc6349d453fc935a69984599f6b..0a3079d1a7777caa51d0b5ce82c6109a
    "6aa6204471bcf63b": "El contexto se compacta automáticamente cuando hace falta.",
    "599230b637e5b1a8": "Esperando al servidor para poder enviar los archivos adjuntos",
 diff --git a/apps/web/src/i18n/translations/fr.json b/apps/web/src/i18n/translations/fr.json
-index 9608f165323fce0a30ad3b9ddd01b1e2175f7376..d2c095ee536592eff554d4b15c746e5752008de8 100644
+index 6b4d86bc1aa7a5d7e95c3ecdeba23c6366fbb96b..06bde566abf91d5bb346c170a539f8b3089bb643 100644
 --- a/apps/web/src/i18n/translations/fr.json
 +++ b/apps/web/src/i18n/translations/fr.json
 @@ -9466,8 +9466,7 @@
@@ -404,7 +404,7 @@ index 9608f165323fce0a30ad3b9ddd01b1e2175f7376..d2c095ee536592eff554d4b15c746e57
    "6aa6204471bcf63b": "Le contexte est compacté automatiquement si nécessaire.",
    "599230b637e5b1a8": "En attente du serveur avant de pouvoir envoyer les pièces jointes",
 diff --git a/apps/web/src/i18n/translations/ja.json b/apps/web/src/i18n/translations/ja.json
-index 91043d140a5bedb3a5a7299969d52ecd7a5ce4b5..8cfa9da15f910c7b651913fdbcf22f2d33a5f4c5 100644
+index 6a19cf5b0779c59ac9c7d4e0c04d3be45bf20ff1..24dc7f61bc07fd49c0bb67534dbaf2d590139630 100644
 --- a/apps/web/src/i18n/translations/ja.json
 +++ b/apps/web/src/i18n/translations/ja.json
 @@ -8919,8 +8919,7 @@
@@ -427,7 +427,7 @@ index 91043d140a5bedb3a5a7299969d52ecd7a5ce4b5..8cfa9da15f910c7b651913fdbcf22f2d
    "6aa6204471bcf63b": "コンテキストは必要に応じて自動的に圧縮されます。",
    "599230b637e5b1a8": "ファイルの添付を送信できるようになるまでサーバーを待っています",
 diff --git a/apps/web/src/i18n/translations/ko.json b/apps/web/src/i18n/translations/ko.json
-index 562fe33922ca729cbb329440eb32f876b2afc38b..48458940b102161c6f87011767ea4a9053c04fc3 100644
+index 84e4af3e074127e7d64805ed2140443645c9e83e..45c0b6cd614a620560503bd7312e6605cec9ec8d 100644
 --- a/apps/web/src/i18n/translations/ko.json
 +++ b/apps/web/src/i18n/translations/ko.json
 @@ -8813,8 +8813,7 @@
@@ -450,7 +450,7 @@ index 562fe33922ca729cbb329440eb32f876b2afc38b..48458940b102161c6f87011767ea4a90
    "6aa6204471bcf63b": "필요할 때 컨텍스트를 자동으로 압축합니다.",
    "599230b637e5b1a8": "파일 첨부를 보내기 전에 서버를 기다리는 중",
 diff --git a/apps/web/src/i18n/translations/pl.json b/apps/web/src/i18n/translations/pl.json
-index 0f0cd5b50ae972df7525b3ceedcb62a5cef2325a..1b8625c788f34610ad11945bafb8bb4754c3d884 100644
+index 981751e0e063b8057aaf1c7c4ca88379ef984bb2..7d954eaba2c19e7dacd497a7e6c0e26096c1ed4a 100644
 --- a/apps/web/src/i18n/translations/pl.json
 +++ b/apps/web/src/i18n/translations/pl.json
 @@ -10343,8 +10343,7 @@
@@ -473,7 +473,7 @@ index 0f0cd5b50ae972df7525b3ceedcb62a5cef2325a..1b8625c788f34610ad11945bafb8bb47
    "6aa6204471bcf63b": "Kontekst kompaktuje się automatycznie, gdy trzeba.",
    "599230b637e5b1a8": "Oczekiwanie na serwer, zanim będzie można wysłać załączniki plików",
 diff --git a/apps/web/src/i18n/translations/pt-BR.json b/apps/web/src/i18n/translations/pt-BR.json
-index 5973078ee1cc9e53d9026818fddbe20260260730..51ea191121df40c4a0afe220db3651eed04d0674 100644
+index bc4cc7b969b02722e74235de91f9e4a0cdd3fb40..4c36ba53ac47353603f519480f4e31b0c89fb946 100644
 --- a/apps/web/src/i18n/translations/pt-BR.json
 +++ b/apps/web/src/i18n/translations/pt-BR.json
 @@ -9436,8 +9436,7 @@
@@ -496,7 +496,7 @@ index 5973078ee1cc9e53d9026818fddbe20260260730..51ea191121df40c4a0afe220db3651ee
    "6aa6204471bcf63b": "O contexto é compactado automaticamente quando necessário.",
    "599230b637e5b1a8": "Aguardando o servidor para poder enviar anexos de arquivo",
 diff --git a/apps/web/src/i18n/translations/ru.json b/apps/web/src/i18n/translations/ru.json
-index c11b6b30ef84483488401e0a8fe4e5cdbb4adbcf..ab560b1857db10344ef3a9999a9979130cd2361a 100644
+index dec03803c9a505d4b86dc0d59fd02ee467d62da7..992a0da0f7be854bb55c41243a0760cafb698334 100644
 --- a/apps/web/src/i18n/translations/ru.json
 +++ b/apps/web/src/i18n/translations/ru.json
 @@ -10266,8 +10266,7 @@
@@ -519,7 +519,7 @@ index c11b6b30ef84483488401e0a8fe4e5cdbb4adbcf..ab560b1857db10344ef3a9999a997913
    "6aa6204471bcf63b": "Контекст сжимается автоматически по мере необходимости.",
    "599230b637e5b1a8": "Ожидание сервера для отправки вложений",
 diff --git a/apps/web/src/i18n/translations/sv.json b/apps/web/src/i18n/translations/sv.json
-index 3b50c1edb73cadfdd61b94f62371410f28c48523..091dcc9289fc21c9c9f466da614d30e2155f752d 100644
+index deed5376466a8c9a5073561fa7ffe31a97fbe1bf..8f66deb120e9e24d8a8656c35a2f09649ba492bd 100644
 --- a/apps/web/src/i18n/translations/sv.json
 +++ b/apps/web/src/i18n/translations/sv.json
 @@ -9352,8 +9352,7 @@
@@ -542,7 +542,7 @@ index 3b50c1edb73cadfdd61b94f62371410f28c48523..091dcc9289fc21c9c9f466da614d30e2
    "6aa6204471bcf63b": "Kontexten komprimeras automatiskt vid behov.",
    "599230b637e5b1a8": "Väntar på servern innan filbilagor kan skickas",
 diff --git a/apps/web/src/i18n/translations/zh.json b/apps/web/src/i18n/translations/zh.json
-index b542806275f5e22a41c359c81e8ac0f2816d7a4f..b4dc04571052535f2b3c822629cc56bb36e80da4 100644
+index 8f4588465362cede26d207dee9affa8ce6a46cf6..66fef3f02798e208c32c79599d9e856f5f7d3743 100644
 --- a/apps/web/src/i18n/translations/zh.json
 +++ b/apps/web/src/i18n/translations/zh.json
 @@ -8593,8 +8593,7 @@
