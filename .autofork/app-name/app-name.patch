@@ -39,13 +39,13 @@ index d012b5afe6f345f95bcd352f007e30dd00cf76d7..2bfcc5efe9a29fece63cbf3fadff4a22
  }
  
 diff --git a/apps/desktop/src/app/DesktopPreReadyPlatform.test.ts b/apps/desktop/src/app/DesktopPreReadyPlatform.test.ts
-index 45887a928abb7f89b3c8f3c1425f814845658b27..9d79df53d85acace2639c3aec1dc8edc4425843a 100644
+index 1bfe5a619a67e44d1196a1862bfc5bd8b5e8959d..0d9f05ad22e4834ffe42cf2623e55633e5b32b4b 100644
 --- a/apps/desktop/src/app/DesktopPreReadyPlatform.test.ts
 +++ b/apps/desktop/src/app/DesktopPreReadyPlatform.test.ts
-@@ -169,7 +169,7 @@ describe("DesktopPreReadyPlatform", () => {
-         const identity = yield* Effect.promise(() => portalIdentity);
+@@ -174,7 +174,7 @@ describe("DesktopPreReadyPlatform", () => {
          assert.equal(identity.desktopName, "com.t3tools.T3Code.desktop");
-         assert.include(identity.desktopEntry ?? "", "Exec=/Applications/current.AppImage %U");
+         assert.include(identity.desktopEntry ?? "", "Exec=/xdg/com.t3tools.T3Code/open-url %U");
+         assert.include(identity.handler ?? "", "app='/Applications/current.AppImage'");
 -        assert.include(identity.desktopEntry ?? "", "Name=T3 Code (Beta)");
 +        assert.include(identity.desktopEntry ?? "", "Name=T3 Code (Bassim's autofork)");
          assert.include(identity.desktopEntry ?? "", "MimeType=x-scheme-handler/t3code;");
