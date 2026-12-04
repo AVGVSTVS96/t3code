@@ -1,8 +1,8 @@
 diff --git a/apps/web/src/components/ChatView.tsx b/apps/web/src/components/ChatView.tsx
-index 74b28ba7871f7d44acea06ad64cfb4fab305a421..e83a0ede128edfce0f061474d549e59318a02838 100644
+index 428c8d0963f1a1cbe702e67fc4004d71fe5443cb..3af1267385823f6c3827855020d8c689a5f585d8 100644
 --- a/apps/web/src/components/ChatView.tsx
 +++ b/apps/web/src/components/ChatView.tsx
-@@ -388,7 +388,7 @@ import { ComposerBannerStack, type ComposerBannerStackItem } from "./chat/Compos
+@@ -387,7 +387,7 @@ import { ComposerBannerStack, type ComposerBannerStackItem } from "./chat/Compos
  import { modelFallbackBannerItem } from "./chat/ComposerUsageLimits";
  import { ComposerSurface } from "./chat/ComposerSurface";
  import { resolveThreadSyncPhase } from "../threadSync";
@@ -11,7 +11,7 @@ index 74b28ba7871f7d44acea06ad64cfb4fab305a421..e83a0ede128edfce0f061474d549e593
  import {
    deriveLatestContextWindowSnapshot,
    hasDismissedResumeCompaction,
-@@ -2835,38 +2835,44 @@ export default function ChatView(props: ChatViewProps) {
+@@ -2830,38 +2830,44 @@ export default function ChatView(props: ChatViewProps) {
    const freshSessionPending = freshSessionAvailable && freshSessionArmed;
    // The context window is the current conversation's, so neither a handoff destination nor
    // the fresh session armed by /clear inherits it.
@@ -73,7 +73,7 @@ index 74b28ba7871f7d44acea06ad64cfb4fab305a421..e83a0ede128edfce0f061474d549e593
        return next;
      });
    };
-@@ -2884,7 +2890,7 @@ export default function ChatView(props: ChatViewProps) {
+@@ -2879,7 +2885,7 @@ export default function ChatView(props: ChatViewProps) {
    });
    const toggleKeepFullHistory = () => {
      cancelHeldComposerSend(composerDraftTargetKey);
@@ -82,7 +82,7 @@ index 74b28ba7871f7d44acea06ad64cfb4fab305a421..e83a0ede128edfce0f061474d549e593
    };
    const toggleKeepFullHistoryStable = useStableCallback(toggleKeepFullHistory);
    const armFreshSessionStable = useStableCallback(() => armFreshSession(routeThreadKey));
-@@ -3371,7 +3377,7 @@ export default function ChatView(props: ChatViewProps) {
+@@ -3366,7 +3372,7 @@ export default function ChatView(props: ChatViewProps) {
      },
      setFeedbackSubmissionsByThreadKey,
      setThreadError,
@@ -91,7 +91,7 @@ index 74b28ba7871f7d44acea06ad64cfb4fab305a421..e83a0ede128edfce0f061474d549e593
      anchorNewTurn,
      acknowledgeActiveThreadWoke,
      onSideChat: sideChat.available ? sendSideChatStable : undefined,
-@@ -4115,7 +4121,15 @@ export default function ChatView(props: ChatViewProps) {
+@@ -4119,7 +4125,15 @@ export default function ChatView(props: ChatViewProps) {
                                  }
                                  resumeCompactionTokens={resumeCompactionTokens}
                                  keepFullHistory={keepFullHistory}
@@ -109,7 +109,7 @@ index 74b28ba7871f7d44acea06ad64cfb4fab305a421..e83a0ede128edfce0f061474d549e593
                                  sideChatDisabledReason={sideChatDisabledReason}
                                  onFreshSession={
 diff --git a/apps/web/src/components/chat/ChatComposer.tsx b/apps/web/src/components/chat/ChatComposer.tsx
-index be58ab9f1081109650d73c5db7b4567b6c96d1a0..472d567342d6d8bf24add203ba96a4b5c3f760de 100644
+index cb420b650654c1bd7c701a11629338d4e8d814cb..8c956a4a8d8386487487c14e3f165401679fd39d 100644
 --- a/apps/web/src/components/chat/ChatComposer.tsx
 +++ b/apps/web/src/components/chat/ChatComposer.tsx
 @@ -445,7 +445,8 @@ export interface ChatComposerProps {
@@ -122,7 +122,7 @@ index be58ab9f1081109650d73c5db7b4567b6c96d1a0..472d567342d6d8bf24add203ba96a4b5
    onUsageLimitsCommand?: (() => void) | undefined;
    sideChatAvailable?: boolean;
    sideChatDisabledReason?: string | null;
-@@ -4380,6 +4381,7 @@ export const ChatComposer = memo(function ChatComposer(props: ChatComposerProps)
+@@ -4381,6 +4382,7 @@ export const ChatComposer = memo(function ChatComposer(props: ChatComposerProps)
                      hideCompactToggle={dictationTakesFooter}
                      keepFullHistory={props.keepFullHistory}
                      onToggleKeepFullHistory={props.onToggleKeepFullHistory}
