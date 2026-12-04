@@ -68,6 +68,16 @@ describe("handoff endpoints shared by web and mobile", () => {
     });
   });
 
+  it("shows a session recovered on the same model as its destination alone", () => {
+    const same = { instanceId: to, model: "neon" };
+    expect(
+      resolveHandoffEndpoints(
+        { ...item, fromProviderInstanceIds: [to], fromModelSelections: [same], toModel: "neon" },
+        [],
+      ),
+    ).toEqual({ from: [], to: same });
+  });
+
   it("does not borrow a target model from another provider", () => {
     expect(
       resolveHandoffEndpoints(item, [run("target", 2, from, "wrong-model")]).to.model,

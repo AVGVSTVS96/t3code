@@ -72,7 +72,12 @@ export function resolveHandoffEndpoints(
           instanceId,
           model: latestRunModelBefore(runs, instanceId, handoffRun?.ordinal),
         }));
-  return { from: fromEndpoints, to: { instanceId: item.toProviderInstanceId, model: toModel } };
+  return {
+    from: fromEndpoints.filter(
+      (endpoint) => endpoint.instanceId !== item.toProviderInstanceId || endpoint.model !== toModel,
+    ),
+    to: { instanceId: item.toProviderInstanceId, model: toModel },
+  };
 }
 
 function latestRunModelBefore(
