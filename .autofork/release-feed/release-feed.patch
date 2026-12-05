@@ -1,8 +1,8 @@
 diff --git a/apps/mobile/src/features/settings/environment-maintenance.test.ts b/apps/mobile/src/features/settings/environment-maintenance.test.ts
-index 86b104a45e638d7a203658cda7f3033c6b2e4f54..0f7e39c9ae768beaeea83a82e311a85f1759d69a 100644
+index a67006eab751bd7400ee14850c87aad63cb05cbc..2e7392a741426f8709fd004012e2a5397373e7a0 100644
 --- a/apps/mobile/src/features/settings/environment-maintenance.test.ts
 +++ b/apps/mobile/src/features/settings/environment-maintenance.test.ts
-@@ -58,7 +58,7 @@ describe("environment release checks", () => {
+@@ -57,7 +57,7 @@ describe("environment release checks", () => {
    const signal = new AbortController().signal;
    const feed = (...tags: ReadonlyArray<string>) =>
      new Response(
@@ -11,7 +11,7 @@ index 86b104a45e638d7a203658cda7f3033c6b2e4f54..0f7e39c9ae768beaeea83a82e311a85f
          .map((tag) => `<entry><id>tag:github.com,2008:Repository/1/${tag}</id></entry>`)
          .join("")}</feed>`,
      );
-@@ -67,7 +67,7 @@ describe("environment release checks", () => {
+@@ -66,7 +66,7 @@ describe("environment release checks", () => {
      vi.stubGlobal(
        "fetch",
        vi.fn(async (url: string) =>
@@ -20,26 +20,11 @@ index 86b104a45e638d7a203658cda7f3033c6b2e4f54..0f7e39c9ae768beaeea83a82e311a85f
            ? feed(
                "desktop-preview",
                "v1.0.0-preview.20260924.3",
-@@ -93,11 +93,11 @@ describe("environment release checks", () => {
-     vi.stubGlobal(
-       "fetch",
-       vi.fn(async (url: string) => {
--        if (url === "https://github.com/pingdotgg/t3code/releases.atom") return feed(...nightlies);
--        if (url === "https://api.github.com/repos/pingdotgg/t3code/releases?per_page=100&page=1") {
-+        if (url === "https://github.com/AVGVSTVS96/t3code/releases.atom") return feed(...nightlies);
-+        if (url === "https://api.github.com/repos/AVGVSTVS96/t3code/releases?per_page=100&page=1") {
-           return Response.json(Array.from({ length: 100 }, () => ({ tag_name: "v2.0.0" })));
-         }
--        if (url === "https://api.github.com/repos/pingdotgg/t3code/releases?per_page=100&page=2") {
-+        if (url === "https://api.github.com/repos/AVGVSTVS96/t3code/releases?per_page=100&page=2") {
-           return Response.json([
-             { tag_name: "v1.0.0-preview.20260925.1", draft: true },
-             { tag_name: "v1.0.0-preview.20260924.3" },
 diff --git a/apps/server/src/cli/update.test.ts b/apps/server/src/cli/update.test.ts
-index dbe471d077a3bded9125266f3bb0b0b43a5868be..8dc5ccf05e584b877594c443e0855976adf8cbdf 100644
+index 7c57e767cead290233547f45ab4474882e509160..5bb1b7db0d6b84d2faf3b1ddf43c0604efcb5e7f 100644
 --- a/apps/server/src/cli/update.test.ts
 +++ b/apps/server/src/cli/update.test.ts
-@@ -58,7 +58,7 @@ it.effect("authenticates each release page until the requested channel is found"
+@@ -56,7 +56,7 @@ it.effect("authenticates each release page until the requested channel is found"
      const httpClient = HttpClient.make((request) => {
        const url = new URL(request.url);
        assert.equal(url.origin, "https://api.github.com");

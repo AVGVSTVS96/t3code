@@ -281,7 +281,7 @@ index fa64242981b68a031efdd91b921a1394f3e0c3b2..06b155fd1154d680df784d72e3d7f2dd
    autoCompactThreshold?: number | null,
    resolve: MessageResolver = m,
 diff --git a/apps/web/src/components/chat/useComposerSend.ts b/apps/web/src/components/chat/useComposerSend.ts
-index 5970d1bbc174e8e5f900697ae27bec762cbef1de..dcae3abb29e261d6a3c74497f5329e5462af6024 100644
+index 3c803ec2b7f9be1af761d604396aa75d89e131f2..c94b310cbbd0556bf675f917749e4cb1e6fe6eb5 100644
 --- a/apps/web/src/components/chat/useComposerSend.ts
 +++ b/apps/web/src/components/chat/useComposerSend.ts
 @@ -296,7 +296,7 @@ interface ComposerSendInput {
@@ -312,10 +312,10 @@ index 5970d1bbc174e8e5f900697ae27bec762cbef1de..dcae3abb29e261d6a3c74497f5329e54
          clearUsageLimitsFor(routeThreadKey);
          if (turnUsesAttachmentUploads) {
 diff --git a/apps/web/src/i18n/translations/de.json b/apps/web/src/i18n/translations/de.json
-index 99de822bf2caa0e14a673149bc231fea905817b2..0b4856b48b2c36a3bd599bd9093b78230ae29d84 100644
+index 153adf503238123864bd73dd0f2e08578a159021..b051ec3f0fc6ee55f71e52cb5158e4f83a1bacbd 100644
 --- a/apps/web/src/i18n/translations/de.json
 +++ b/apps/web/src/i18n/translations/de.json
-@@ -9615,8 +9615,7 @@
+@@ -9627,8 +9627,7 @@
    "9019ea486c8c2827": ["Beim nächsten Senden werden zuerst ", ["tokens"], " Tokens komprimiert."],
    "cd47d1c21cf0e7be": "Klicken, um zuerst zu komprimieren",
    "71469d9788f25f92": "Klicken, um den vollständigen Verlauf zu behalten",
@@ -325,7 +325,7 @@ index 99de822bf2caa0e14a673149bc231fea905817b2..0b4856b48b2c36a3bd599bd9093b7823
    "10365074973908d6": "Spracheingabe fehlgeschlagen",
    "0c9a4cf1a81a384e": ["Modell wird heruntergeladen ", ["percent"], " %"],
    "b40f317a248dc666": "Aufnahme",
-@@ -11229,6 +11228,8 @@
+@@ -11241,6 +11240,8 @@
    "908cb49cd4195300": "Sie wurde möglicherweise entfernt. Der ausgewählte Text ist weiterhin in deinem Zitat gespeichert.",
    "93df0db4a795b0c2": "Das Zitat bezieht sich nicht auf eine Antwort des Assistenten",
    "8b12cec191057d09": "Der ausgewählte Text ist weiterhin in deinem Zitat gespeichert.",
@@ -335,10 +335,10 @@ index 99de822bf2caa0e14a673149bc231fea905817b2..0b4856b48b2c36a3bd599bd9093b7823
    "6aa6204471bcf63b": "Der Kontext wird bei Bedarf automatisch komprimiert.",
    "599230b637e5b1a8": "Warte auf den Server, bevor Dateianhänge gesendet werden können",
 diff --git a/apps/web/src/i18n/translations/en.json b/apps/web/src/i18n/translations/en.json
-index 110b9ef01ec4374638458b256da06abb88c9e245..2d19e96a5e28bbfe116563c1d931a2ebaf43039b 100644
+index 06ea18990650da063344285598fdf1cd36d1e28f..605a1af546d44ca2133f0ce22049674dec496290 100644
 --- a/apps/web/src/i18n/translations/en.json
 +++ b/apps/web/src/i18n/translations/en.json
-@@ -9371,8 +9371,7 @@
+@@ -9382,8 +9382,7 @@
    "9019ea486c8c2827": ["Next send compacts ", ["tokens"], " tokens first."],
    "cd47d1c21cf0e7be": "Click to compact first",
    "71469d9788f25f92": "Click to keep full history",
@@ -348,7 +348,7 @@ index 110b9ef01ec4374638458b256da06abb88c9e245..2d19e96a5e28bbfe116563c1d931a2eb
    "10365074973908d6": "Voice input failed",
    "0c9a4cf1a81a384e": ["Downloading model ", ["percent"], "%"],
    "b40f317a248dc666": "Recording",
-@@ -10934,6 +10933,8 @@
+@@ -10945,6 +10944,8 @@
    "908cb49cd4195300": "It may have been removed. The selected text is still saved in your citation.",
    "93df0db4a795b0c2": "The citation does not refer to an assistant response",
    "8b12cec191057d09": "The selected text is still saved in your citation.",
@@ -358,10 +358,10 @@ index 110b9ef01ec4374638458b256da06abb88c9e245..2d19e96a5e28bbfe116563c1d931a2eb
    "6aa6204471bcf63b": "Context compacts automatically when needed.",
    "599230b637e5b1a8": "Waiting for the server before file attachments can send",
 diff --git a/apps/web/src/i18n/translations/es.json b/apps/web/src/i18n/translations/es.json
-index dc2482defd0c599fb7d254a11a35dd3a28823cc7..1f087fdebfc3b90aee7a0e05cb4d681c0e6f3edc 100644
+index 98fc01e18c5f503657d4377657fe857f73b9b500..61adac27dc7d752a8794bb263d6a0f57c9f3533c 100644
 --- a/apps/web/src/i18n/translations/es.json
 +++ b/apps/web/src/i18n/translations/es.json
-@@ -9526,8 +9526,7 @@
+@@ -9537,8 +9537,7 @@
    "9019ea486c8c2827": ["El próximo envío compacta primero ", ["tokens"], " tokens."],
    "cd47d1c21cf0e7be": "Clic para compactar primero",
    "71469d9788f25f92": "Clic para conservar todo el historial",
@@ -371,7 +371,7 @@ index dc2482defd0c599fb7d254a11a35dd3a28823cc7..1f087fdebfc3b90aee7a0e05cb4d681c
    "10365074973908d6": "Falló la entrada de voz",
    "0c9a4cf1a81a384e": ["Descargando el modelo ", ["percent"], " %"],
    "b40f317a248dc666": "Grabando",
-@@ -11095,6 +11094,8 @@
+@@ -11106,6 +11105,8 @@
    "908cb49cd4195300": "Puede que se haya quitado. El texto seleccionado sigue guardado en tu cita.",
    "93df0db4a795b0c2": "La cita no hace referencia a una respuesta del asistente",
    "8b12cec191057d09": "El texto seleccionado sigue guardado en tu cita.",
@@ -381,10 +381,10 @@ index dc2482defd0c599fb7d254a11a35dd3a28823cc7..1f087fdebfc3b90aee7a0e05cb4d681c
    "6aa6204471bcf63b": "El contexto se compacta automáticamente cuando hace falta.",
    "599230b637e5b1a8": "Esperando al servidor para poder enviar los archivos adjuntos",
 diff --git a/apps/web/src/i18n/translations/fr.json b/apps/web/src/i18n/translations/fr.json
-index 4e926f6d01a4118c1bee68e67711732e9d69da21..7d72a309e37c1e64f40d1a54a9c7d16e587bc74e 100644
+index cdd931e65541b08d263d304402356a6ca43674ce..cfaf298dc3f79f74290482d314faf2cc92488a98 100644
 --- a/apps/web/src/i18n/translations/fr.json
 +++ b/apps/web/src/i18n/translations/fr.json
-@@ -9596,8 +9596,7 @@
+@@ -9607,8 +9607,7 @@
    "9019ea486c8c2827": ["Le prochain envoi compacte d’abord ", ["tokens"], " tokens."],
    "cd47d1c21cf0e7be": "Cliquez pour compacter d’abord",
    "71469d9788f25f92": "Cliquez pour garder tout l’historique",
@@ -394,7 +394,7 @@ index 4e926f6d01a4118c1bee68e67711732e9d69da21..7d72a309e37c1e64f40d1a54a9c7d16e
    "10365074973908d6": "Échec de la saisie vocale",
    "0c9a4cf1a81a384e": ["Téléchargement du modèle ", ["percent"], " %"],
    "b40f317a248dc666": "Enregistrement",
-@@ -11172,6 +11171,8 @@
+@@ -11183,6 +11182,8 @@
    "908cb49cd4195300": "Elle a peut-être été supprimée. Le texte sélectionné reste enregistré dans votre citation.",
    "93df0db4a795b0c2": "La citation ne renvoie pas à une réponse de l’assistant",
    "8b12cec191057d09": "Le texte sélectionné reste enregistré dans votre citation.",
@@ -404,10 +404,10 @@ index 4e926f6d01a4118c1bee68e67711732e9d69da21..7d72a309e37c1e64f40d1a54a9c7d16e
    "6aa6204471bcf63b": "Le contexte est compacté automatiquement si nécessaire.",
    "599230b637e5b1a8": "En attente du serveur avant de pouvoir envoyer les pièces jointes",
 diff --git a/apps/web/src/i18n/translations/ja.json b/apps/web/src/i18n/translations/ja.json
-index 926d7716ef259e53bdd5371affc9c1bdffb4ea79..9cdd472e0e45e2bd935ea596b3201ee485fbdf57 100644
+index 04e848df6027a3100fe9646847193d277cd8e747..2dcd89e07eb369d318dd002e286a7a9aaf70ffd7 100644
 --- a/apps/web/src/i18n/translations/ja.json
 +++ b/apps/web/src/i18n/translations/ja.json
-@@ -9046,8 +9046,7 @@
+@@ -9056,8 +9056,7 @@
    "9019ea486c8c2827": ["次の送信では先に ", ["tokens"], " トークンを圧縮します。"],
    "cd47d1c21cf0e7be": "クリックすると先に圧縮します",
    "71469d9788f25f92": "クリックすると完全な履歴を維持します",
@@ -417,7 +417,7 @@ index 926d7716ef259e53bdd5371affc9c1bdffb4ea79..9cdd472e0e45e2bd935ea596b3201ee4
    "10365074973908d6": "音声入力に失敗しました",
    "0c9a4cf1a81a384e": ["モデルをダウンロードしています ", ["percent"], "%"],
    "b40f317a248dc666": "録音中",
-@@ -10604,6 +10603,8 @@
+@@ -10614,6 +10613,8 @@
    "908cb49cd4195300": "削除された可能性があります。選択したテキストは引用に保存されたままです。",
    "93df0db4a795b0c2": "この引用はアシスタントの応答を参照していません",
    "8b12cec191057d09": "選択したテキストは引用に保存されたままです。",
@@ -427,10 +427,10 @@ index 926d7716ef259e53bdd5371affc9c1bdffb4ea79..9cdd472e0e45e2bd935ea596b3201ee4
    "6aa6204471bcf63b": "コンテキストは必要に応じて自動的に圧縮されます。",
    "599230b637e5b1a8": "ファイルの添付を送信できるようになるまでサーバーを待っています",
 diff --git a/apps/web/src/i18n/translations/ko.json b/apps/web/src/i18n/translations/ko.json
-index d0886ccef7434a39b06b4adff4b8ec9a8a4a6e5d..3616b2f5aa94d3f16272f0d1ebd5ee2ae54d76f6 100644
+index cfdadbaf869c2c264095f43c04cf8946b2cb1b82..a62de66dc92942e33aa212c2eba04c8d163bb052 100644
 --- a/apps/web/src/i18n/translations/ko.json
 +++ b/apps/web/src/i18n/translations/ko.json
-@@ -8940,8 +8940,7 @@
+@@ -8950,8 +8950,7 @@
    "9019ea486c8c2827": ["다음 전송 시 먼저 토큰 ", ["tokens"], "개를 압축합니다."],
    "cd47d1c21cf0e7be": "클릭하면 먼저 압축",
    "71469d9788f25f92": "클릭하면 전체 기록 유지",
@@ -440,7 +440,7 @@ index d0886ccef7434a39b06b4adff4b8ec9a8a4a6e5d..3616b2f5aa94d3f16272f0d1ebd5ee2a
    "10365074973908d6": "음성 입력 실패",
    "0c9a4cf1a81a384e": ["모델 다운로드 중 ", ["percent"], "%"],
    "b40f317a248dc666": "녹음 중",
-@@ -10462,6 +10461,8 @@
+@@ -10472,6 +10471,8 @@
    "908cb49cd4195300": "삭제되었을 수 있습니다. 선택한 텍스트는 인용에 그대로 저장되어 있습니다.",
    "93df0db4a795b0c2": "인용이 어시스턴트 응답을 가리키지 않습니다",
    "8b12cec191057d09": "선택한 텍스트는 인용에 그대로 저장되어 있습니다.",
@@ -450,10 +450,10 @@ index d0886ccef7434a39b06b4adff4b8ec9a8a4a6e5d..3616b2f5aa94d3f16272f0d1ebd5ee2a
    "6aa6204471bcf63b": "필요할 때 컨텍스트를 자동으로 압축합니다.",
    "599230b637e5b1a8": "파일 첨부를 보내기 전에 서버를 기다리는 중",
 diff --git a/apps/web/src/i18n/translations/pl.json b/apps/web/src/i18n/translations/pl.json
-index 65cc82482f87fcfdfdcf359419ec8912abca0c97..0925342a295aeaf196997d6227766b3792ab9e32 100644
+index db05429129223ba2ecdd7207254f060a1ee94f26..f7dbf58bf0dd60b0b644780302e3f47f7991912e 100644
 --- a/apps/web/src/i18n/translations/pl.json
 +++ b/apps/web/src/i18n/translations/pl.json
-@@ -10477,8 +10477,7 @@
+@@ -10490,8 +10490,7 @@
    "9019ea486c8c2827": ["Następne wysłanie najpierw skompaktuje ", ["tokens"], " tokenów."],
    "cd47d1c21cf0e7be": "Kliknij, aby najpierw skompaktować",
    "71469d9788f25f92": "Kliknij, aby zachować pełną historię",
@@ -463,7 +463,7 @@ index 65cc82482f87fcfdfdcf359419ec8912abca0c97..0925342a295aeaf196997d6227766b37
    "10365074973908d6": "Wprowadzanie głosowe nie powiodło się",
    "0c9a4cf1a81a384e": ["Pobieranie modelu ", ["percent"], "%"],
    "b40f317a248dc666": "Nagrywanie",
-@@ -12090,6 +12089,8 @@
+@@ -12103,6 +12102,8 @@
    "908cb49cd4195300": "Mogła zostać usunięta. Zaznaczony tekst jest nadal zapisany w Twoim cytacie.",
    "93df0db4a795b0c2": "Cytat nie odnosi się do odpowiedzi asystenta",
    "8b12cec191057d09": "Zaznaczony tekst jest nadal zapisany w Twoim cytacie.",
@@ -473,10 +473,10 @@ index 65cc82482f87fcfdfdcf359419ec8912abca0c97..0925342a295aeaf196997d6227766b37
    "6aa6204471bcf63b": "Kontekst kompaktuje się automatycznie, gdy trzeba.",
    "599230b637e5b1a8": "Oczekiwanie na serwer, zanim będzie można wysłać załączniki plików",
 diff --git a/apps/web/src/i18n/translations/pt-BR.json b/apps/web/src/i18n/translations/pt-BR.json
-index 55a140c758a8fdb180a605734ab8b34ad5b3e015..0451d74f837601f6adb68b4aa6fcb5e22008bef3 100644
+index 0dfbdd438679a0d7b7e47d8b5038e0fe86721db6..c6978d5c41b2bdddcf0dcca2d43784e70aa25faf 100644
 --- a/apps/web/src/i18n/translations/pt-BR.json
 +++ b/apps/web/src/i18n/translations/pt-BR.json
-@@ -9566,8 +9566,7 @@
+@@ -9577,8 +9577,7 @@
    "9019ea486c8c2827": ["O próximo envio compacta ", ["tokens"], " tokens antes."],
    "cd47d1c21cf0e7be": "Clique para compactar antes",
    "71469d9788f25f92": "Clique para manter o histórico completo",
@@ -486,7 +486,7 @@ index 55a140c758a8fdb180a605734ab8b34ad5b3e015..0451d74f837601f6adb68b4aa6fcb5e2
    "10365074973908d6": "Falha na entrada de voz",
    "0c9a4cf1a81a384e": ["Baixando o modelo ", ["percent"], "%"],
    "b40f317a248dc666": "Gravando",
-@@ -11135,6 +11134,8 @@
+@@ -11146,6 +11145,8 @@
    "908cb49cd4195300": "Ela pode ter sido removida. O texto selecionado continua salvo na sua citação.",
    "93df0db4a795b0c2": "A citação não se refere a uma resposta do assistente",
    "8b12cec191057d09": "O texto selecionado continua salvo na sua citação.",
@@ -496,10 +496,10 @@ index 55a140c758a8fdb180a605734ab8b34ad5b3e015..0451d74f837601f6adb68b4aa6fcb5e2
    "6aa6204471bcf63b": "O contexto é compactado automaticamente quando necessário.",
    "599230b637e5b1a8": "Aguardando o servidor para poder enviar anexos de arquivo",
 diff --git a/apps/web/src/i18n/translations/ru.json b/apps/web/src/i18n/translations/ru.json
-index f81f120bde6c39ef445f74338a22db7ff265bcb3..fbaae893c77f595a5fe4e5db3b24a0895aec1b9e 100644
+index c21db2283518e46dd9df94cd9f75bd1aff5f73ea..b8a931ae69089ab00419e8e2e9a3be65adbd8ce5 100644
 --- a/apps/web/src/i18n/translations/ru.json
 +++ b/apps/web/src/i18n/translations/ru.json
-@@ -10402,8 +10402,7 @@
+@@ -10415,8 +10415,7 @@
    "9019ea486c8c2827": ["Следующая отправка сначала сожмёт токены (", ["tokens"], ")."],
    "cd47d1c21cf0e7be": "Нажмите, чтобы сначала сжать",
    "71469d9788f25f92": "Нажмите, чтобы сохранить всю историю",
@@ -509,7 +509,7 @@ index f81f120bde6c39ef445f74338a22db7ff265bcb3..fbaae893c77f595a5fe4e5db3b24a089
    "10365074973908d6": "Ошибка голосового ввода",
    "0c9a4cf1a81a384e": ["Загрузка модели ", ["percent"], "%"],
    "b40f317a248dc666": "Запись",
-@@ -12016,6 +12015,8 @@
+@@ -12029,6 +12028,8 @@
    "908cb49cd4195300": "Возможно, он удалён. Выделенный текст по-прежнему сохранён в цитате.",
    "93df0db4a795b0c2": "Цитата не ссылается на ответ ассистента",
    "8b12cec191057d09": "Выделенный текст по-прежнему сохранён в цитате.",
@@ -519,10 +519,10 @@ index f81f120bde6c39ef445f74338a22db7ff265bcb3..fbaae893c77f595a5fe4e5db3b24a089
    "6aa6204471bcf63b": "Контекст сжимается автоматически по мере необходимости.",
    "599230b637e5b1a8": "Ожидание сервера для отправки вложений",
 diff --git a/apps/web/src/i18n/translations/sv.json b/apps/web/src/i18n/translations/sv.json
-index 24747f75c8c2c558ab627a02c2216243bd271f37..1cb2369f177a6023cb94958d43aa6626a18c4843 100644
+index 605251913e81e8dfb616444d85a12b14b37cddf3..edee92c6097ec0c4bc56064b356e2e29d776210c 100644
 --- a/apps/web/src/i18n/translations/sv.json
 +++ b/apps/web/src/i18n/translations/sv.json
-@@ -9482,8 +9482,7 @@
+@@ -9493,8 +9493,7 @@
    "9019ea486c8c2827": ["Nästa sändning komprimerar ", ["tokens"], " token först."],
    "cd47d1c21cf0e7be": "Klicka för att komprimera först",
    "71469d9788f25f92": "Klicka för att behålla hela historiken",
@@ -532,7 +532,7 @@ index 24747f75c8c2c558ab627a02c2216243bd271f37..1cb2369f177a6023cb94958d43aa6626
    "10365074973908d6": "Röstinmatningen misslyckades",
    "0c9a4cf1a81a384e": ["Laddar ned modell ", ["percent"], " %"],
    "b40f317a248dc666": "Spelar in",
-@@ -11060,6 +11059,8 @@
+@@ -11071,6 +11070,8 @@
    "908cb49cd4195300": "Det kan ha tagits bort. Den markerade texten finns fortfarande sparad i ditt citat.",
    "93df0db4a795b0c2": "Citatet hänvisar inte till ett assistentsvar",
    "8b12cec191057d09": "Den markerade texten finns fortfarande sparad i ditt citat.",
@@ -542,10 +542,10 @@ index 24747f75c8c2c558ab627a02c2216243bd271f37..1cb2369f177a6023cb94958d43aa6626
    "6aa6204471bcf63b": "Kontexten komprimeras automatiskt vid behov.",
    "599230b637e5b1a8": "Väntar på servern innan filbilagor kan skickas",
 diff --git a/apps/web/src/i18n/translations/zh.json b/apps/web/src/i18n/translations/zh.json
-index c8827412dfbcaad1f628be70e48c029c72c44b9f..9c537cdefce575e850cdb32788fc7093193be9f7 100644
+index c52ac60327590e4cf4dd3986b0c06f1b1053b6b2..da9e02d0244cd673b9ef791f5a6487fa1e7f3760 100644
 --- a/apps/web/src/i18n/translations/zh.json
 +++ b/apps/web/src/i18n/translations/zh.json
-@@ -8720,8 +8720,7 @@
+@@ -8730,8 +8730,7 @@
    "9019ea486c8c2827": ["下次发送前先压缩 ", ["tokens"], " token。"],
    "cd47d1c21cf0e7be": "点击以先压缩历史记录",
    "71469d9788f25f92": "点击以保留完整历史记录",
@@ -555,7 +555,7 @@ index c8827412dfbcaad1f628be70e48c029c72c44b9f..9c537cdefce575e850cdb32788fc7093
    "10365074973908d6": "语音输入失败",
    "0c9a4cf1a81a384e": ["正在下载模型 ", ["percent"], "%"],
    "b40f317a248dc666": "正在录音",
-@@ -10238,6 +10237,8 @@
+@@ -10248,6 +10247,8 @@
    "908cb49cd4195300": "它可能已被删除。选中的文字仍保存在你的引用中。",
    "93df0db4a795b0c2": "这个引用指向的不是助手回复",
    "8b12cec191057d09": "选中的文字仍保存在你的引用中。",

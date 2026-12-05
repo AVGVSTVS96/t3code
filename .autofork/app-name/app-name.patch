@@ -10,21 +10,21 @@ index 97f4931a9355b9a34a8af43763a5722f417c62bd..8ceae07560e2939a99876068e6dbe489
 +  "productName": "T3 Code (Bassim's autofork)"
  }
 diff --git a/apps/desktop/src/app/DesktopAppIdentity.test.ts b/apps/desktop/src/app/DesktopAppIdentity.test.ts
-index 74d134c0b1001988c168f07fb729bdc16b03c09a..b6bcd10f9f344617960321e56e501463882c48ed 100644
+index 28073de5dd9e431a5eeeb380404cd1f74519a9a6..de414edd4f98bfde739649030353f94b2badcbc5 100644
 --- a/apps/desktop/src/app/DesktopAppIdentity.test.ts
 +++ b/apps/desktop/src/app/DesktopAppIdentity.test.ts
-@@ -202,7 +202,10 @@ describe("DesktopAppIdentity", () => {
-         assert.isDefined(runtimeName);
-         assert.equal(runtimeName, `T3 Code ${stage}`);
-         assert.match(runtimeName.replaceAll(" ", ""), /^[!#$%&'*+\-.^_`|~0-9A-Za-z]+$/);
--        assert.equal(calls.setAboutPanelOptions[0]?.applicationName, `T3 Code (${stage})`);
-+        assert.equal(
-+          calls.setAboutPanelOptions[0]?.applicationName,
-+          stage === "Dev" ? "T3 Code (Dev)" : "T3 Code (Bassim's autofork)",
-+        );
-       }),
-       { calls, environment },
-     );
+@@ -178,7 +178,10 @@ describe("DesktopAppIdentity", () => {
+           assert.isDefined(runtimeName);
+           assert.equal(runtimeName, `T3 Code ${stage}`);
+           assert.match(runtimeName.replaceAll(" ", ""), /^[!#$%&'*+\-.^_`|~0-9A-Za-z]+$/);
+-          assert.equal(calls.setAboutPanelOptions[0]?.applicationName, `T3 Code (${stage})`);
++          assert.equal(
++            calls.setAboutPanelOptions[0]?.applicationName,
++            "T3 Code (Bassim's autofork)",
++          );
+         }),
+         { calls, environment },
+       );
 diff --git a/apps/desktop/src/app/DesktopEnvironment.ts b/apps/desktop/src/app/DesktopEnvironment.ts
 index d012b5afe6f345f95bcd352f007e30dd00cf76d7..2bfcc5efe9a29fece63cbf3fadff4a22e933d311 100644
 --- a/apps/desktop/src/app/DesktopEnvironment.ts
@@ -39,10 +39,10 @@ index d012b5afe6f345f95bcd352f007e30dd00cf76d7..2bfcc5efe9a29fece63cbf3fadff4a22
  }
  
 diff --git a/apps/desktop/src/app/DesktopPreReadyPlatform.test.ts b/apps/desktop/src/app/DesktopPreReadyPlatform.test.ts
-index 1bfe5a619a67e44d1196a1862bfc5bd8b5e8959d..0d9f05ad22e4834ffe42cf2623e55633e5b32b4b 100644
+index f418a6f3fcbda3b20b3ed3782ef8641e694822eb..dc92aa9064824dd44dccc235882dd7cf3dfefa1e 100644
 --- a/apps/desktop/src/app/DesktopPreReadyPlatform.test.ts
 +++ b/apps/desktop/src/app/DesktopPreReadyPlatform.test.ts
-@@ -174,7 +174,7 @@ describe("DesktopPreReadyPlatform", () => {
+@@ -127,7 +127,7 @@ describe("DesktopPreReadyPlatform", () => {
          assert.equal(identity.desktopName, "com.t3tools.T3Code.desktop");
          assert.include(identity.desktopEntry ?? "", "Exec=/xdg/com.t3tools.T3Code/open-url %U");
          assert.include(identity.handler ?? "", "app='/Applications/current.AppImage'");

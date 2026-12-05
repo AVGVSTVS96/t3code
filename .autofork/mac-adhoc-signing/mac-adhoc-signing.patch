@@ -1,9 +1,9 @@
 diff --git a/scripts/build-desktop-artifact.test.ts b/scripts/build-desktop-artifact.test.ts
-index a5fd8054a5b34087275089ce55e37f99545bd820..49eea0a5f6707c5369ac4052ae17852f8db05453 100644
+index 1b8f069056dc217b162b404ba8fbb6260d78f305..8e66a3e0be14dd28160bb78c47e19a756d947753 100644
 --- a/scripts/build-desktop-artifact.test.ts
 +++ b/scripts/build-desktop-artifact.test.ts
-@@ -1800,6 +1800,25 @@ it.layer(NodeServices.layer)("build-desktop-artifact", (it) => {
-     assert.notInclude(error.message, secret);
+@@ -943,6 +943,25 @@ it.layer(NodeServices.layer)("build-desktop-artifact", (it) => {
+     );
    });
  
 +  it.effect("signs unsigned macOS builds ad hoc, without the hardened runtime", () =>
